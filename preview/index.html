@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CWG Auto - homepage preview</title>
+<title>CWG Auto | Vehicle service, repairs &amp; 24/7 roadside assistance in Beaufort West</title>
+<meta name="description" content="CWG Auto in Beaufort West on the N1: servicing, diagnostics, engine, brake and electrical repairs for cars, bakkies, buses and trucks, plus 24/7 roadside assistance. Call 063 972 4186.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" type="image/png" href="../assets/logo/cwg-auto-logo-dark.png">
 <!-- WordPress's own block styles, so the preview matches the real site closely. -->
 <link rel="stylesheet" href="https://unpkg.com/@wordpress/block-library@9/build-style/common.css">
 <link rel="stylesheet" href="https://unpkg.com/@wordpress/block-library@9/build-style/style.css">
 <!-- Our own look and movement: the same file you paste into WordPress. -->
 <link rel="stylesheet" href="../wordpress/site.css">
 <style>
-  /* Stand-ins for things the WordPress theme normally provides. Preview only. */
+  /* Things a WordPress theme would normally provide (header, footer,
+     block layout). Needed for the preview and the stand-alone site. */
   body { margin: 0; background: #0a0a0b; }
   /* See-through header floating over the hero film, like bugatti.com.
      On WordPress this is the theme's header (see wordpress/header.html). */
@@ -42,6 +46,10 @@
   .wp-element-button { padding: 14px 26px; text-decoration: none; display: inline-block; }
   .wp-block-columns { gap: 56px; }
   h1, h2, h3 { margin: 0; }
+  .site-footer { background: #0a0a0b; color: #a19d95; font: 13px/1.7 Inter, Arial, sans-serif;
+    padding: 32px 6vw; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    border-top: 1px solid rgba(242,239,232,.14); }
+  .site-footer a { color: #c9a96e; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -54,7 +62,7 @@
 <div class="wp-block-group alignfull cwg-site has-text-color has-background" style="--gap:0;color:#f2efe8;background-color:#111113;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0">
 
 <!-- wp:cover {"url":"../video/cwg-hero-loop.mp4","dimRatio":30,"customOverlayColor":"#0a0a0b","isUserOverlayColor":true,"backgroundType":"video","minHeight":100,"minHeightUnit":"vh","className":"cwg-hero","align":"full","style":{"spacing":{"padding":{"top":"120px","bottom":"64px","left":"24px","right":"24px"}}},"layout":{"type":"constrained","contentSize":"1200px"}} -->
-<div class="wp-block-cover alignfull cwg-hero preview-constrained" style="--content-size:1200px;padding-top:120px;padding-right:24px;padding-bottom:64px;padding-left:24px;min-height:100vh"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-30 has-background-dim" style="background-color:#0a0a0b"></span><video class="wp-block-cover__video-background intrinsic-ignore" autoplay muted loop playsinline src="../video/cwg-hero-loop.mp4" data-object-fit="cover"></video><div class="wp-block-cover__inner-container"><!-- wp:paragraph {"align":"center","className":"cwg-kicker"} -->
+<div class="wp-block-cover alignfull cwg-hero preview-constrained" style="--content-size:1200px;padding-top:120px;padding-right:24px;padding-bottom:64px;padding-left:24px;min-height:100vh"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-30 has-background-dim" style="background-color:#0a0a0b"></span><video poster="../video/cwg-hero-poster.jpg" class="wp-block-cover__video-background intrinsic-ignore" autoplay muted loop playsinline src="../video/cwg-hero-loop.mp4" data-object-fit="cover"></video><div class="wp-block-cover__inner-container"><!-- wp:paragraph {"align":"center","className":"cwg-kicker"} -->
 <p class="has-text-align-center cwg-kicker">CWG Auto · Beaufort West · N1</p>
 <!-- /wp:paragraph -->
 
@@ -515,5 +523,9 @@
 <!-- /wp:group -->
 
 </main>
+<footer class="site-footer">
+  <span>&copy; 2026 CWG Auto (Pty) Ltd &middot; 8 Kinnear Street, Beaufort West</span>
+  <span><a href="tel:+27639724186">063 972 4186</a> &middot; <a href="mailto:admin@cwgauto.co.za">admin@cwgauto.co.za</a></span>
+</footer>
 </body>
 </html>

@@ -1,0 +1,5 @@
+# Only upload the finished website (site/) and its settings to Vercel.
+# Everything else (original photos, tools, WordPress files) stays local.
+/*
+!/site
+!/vercel.json

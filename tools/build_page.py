@@ -1,11 +1,14 @@
 """
 Build the CWG Auto homepage from wordpress/homepage.template.html.
 
-It makes two files:
+It makes three things:
   1. wordpress/homepage.html  -> paste this into the WordPress Code editor.
      Photo placeholders become WordPress Media Library addresses.
-  2. preview/index.html       -> open in a browser to see roughly how the
-     page will look, using the local photos in assets/images.
+  2. preview/index.html       -> open in a browser to check the page,
+     using the photos straight from assets/images.
+  3. site/                    -> the finished website, ready to put online
+     (it is what Vercel serves). It holds index.html plus copies of only
+     the photos, film, logo and CSS the page needs.
 
 How to run:
     python tools/build_page.py
@@ -17,12 +20,14 @@ Keeping one template means the text and layout only live in one place.
 
 import json
 import re
+import shutil
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
 TEMPLATE = PROJECT / "wordpress" / "homepage.template.html"
 WORDPRESS_OUT = PROJECT / "wordpress" / "homepage.html"
 PREVIEW_OUT = PROJECT / "preview" / "index.html"
+SITE_FOLDER = PROJECT / "site"
 
 # Where WordPress.com keeps uploaded photos. Photos uploaded in
 # December 2026 land in .../uploads/2026/12/. If you upload them in
@@ -106,19 +111,26 @@ def add_preview_layout_classes(html):
     return html
 
 
-PREVIEW_PAGE = """<!DOCTYPE html>
+# The page "shell" around the content: head, header and footer.
+# Words in capitals (CSS_PATH, LOGO_PATH...) are swapped for real values,
+# because the preview and the live site keep their files in different places.
+PAGE_SHELL = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CWG Auto - homepage preview</title>
+<title>CWG Auto | Vehicle service, repairs &amp; 24/7 roadside assistance in Beaufort West</title>
+<meta name="description" content="CWG Auto in Beaufort West on the N1: servicing, diagnostics, engine, brake and electrical repairs for cars, bakkies, buses and trucks, plus 24/7 roadside assistance. Call 063 972 4186.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" type="image/png" href="FAVICON_PATH">
 <!-- WordPress's own block styles, so the preview matches the real site closely. -->
 <link rel="stylesheet" href="https://unpkg.com/@wordpress/block-library@9/build-style/common.css">
 <link rel="stylesheet" href="https://unpkg.com/@wordpress/block-library@9/build-style/style.css">
 <!-- Our own look and movement: the same file you paste into WordPress. -->
-<link rel="stylesheet" href="../wordpress/site.css">
+<link rel="stylesheet" href="CSS_PATH">
 <style>
-  /* Stand-ins for things the WordPress theme normally provides. Preview only. */
+  /* Things a WordPress theme would normally provide (header, footer,
+     block layout). Needed for the preview and the stand-alone site. */
   body { margin: 0; background: #0a0a0b; }
   /* See-through header floating over the hero film, like bugatti.com.
      On WordPress this is the theme's header (see wordpress/header.html). */
@@ -150,26 +162,67 @@ PREVIEW_PAGE = """<!DOCTYPE html>
   .wp-element-button { padding: 14px 26px; text-decoration: none; display: inline-block; }
   .wp-block-columns { gap: 56px; }
   h1, h2, h3 { margin: 0; }
+  .site-footer { background: #0a0a0b; color: #a19d95; font: 13px/1.7 Inter, Arial, sans-serif;
+    padding: 32px 6vw; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    border-top: 1px solid rgba(242,239,232,.14); }
+  .site-footer a { color: #c9a96e; text-decoration: none; }
 </style>
 </head>
 <body>
 <header class="preview-header">
-  <a class="preview-logo" href="#"><img src="../assets/logo/cwg-auto-logo-cream.png" alt="CWG Auto"></a>
+  <a class="preview-logo" href="#"><img src="LOGO_PATH" alt="CWG Auto"></a>
   <nav><a href="#services">Services</a><a href="#fleet">Fleet</a><a href="#workshop">Workshop</a><a href="#team">Team</a><a href="#contact">Contact</a></nav>
 </header>
 <main>
 CONTENT
 </main>
+<footer class="site-footer">
+  <span>&copy; 2026 CWG Auto (Pty) Ltd &middot; 8 Kinnear Street, Beaufort West</span>
+  <span><a href="tel:+27639724186">063 972 4186</a> &middot; <a href="mailto:admin@cwgauto.co.za">admin@cwgauto.co.za</a></span>
+</footer>
 </body>
 </html>
 """
 
 
-def build_preview_version(html):
-    html = IMAGE_PLACEHOLDER.sub(lambda match: "../assets/images/" + match.group(1), html)
-    html = VIDEO_PLACEHOLDER.sub(lambda match: "../video/" + match.group(1), html)
+def build_page(html, image_folder, video_folder, css_path, logo_folder):
+    """Make a complete web page (shell + content) with the given file paths."""
+    html = IMAGE_PLACEHOLDER.sub(lambda match: image_folder + match.group(1), html)
+    html = VIDEO_PLACEHOLDER.sub(lambda match: video_folder + match.group(1), html)
+    # Show the film's first frame while the film itself is still loading.
+    html = html.replace('<video class="wp-block-cover__video-background',
+                        f'<video poster="{video_folder}cwg-hero-poster.jpg" class="wp-block-cover__video-background')
     html = add_preview_layout_classes(html)
-    return PREVIEW_PAGE.replace("CONTENT", html)
+    page = PAGE_SHELL.replace("CONTENT", html)
+    page = page.replace("CSS_PATH", css_path)
+    page = page.replace("LOGO_PATH", logo_folder + "cwg-auto-logo-cream.png")
+    page = page.replace("FAVICON_PATH", logo_folder + "cwg-auto-logo-dark.png")
+    return page
+
+
+def build_preview_version(html):
+    """Preview: points straight at the files in the project folders."""
+    return build_page(html, "../assets/images/", "../video/", "../wordpress/site.css", "../assets/logo/")
+
+
+def build_site_folder(html):
+    """The live website: one folder with index.html and copies of only the
+    files it uses. We empty the folder first so old files don't linger."""
+    if SITE_FOLDER.exists():
+        shutil.rmtree(SITE_FOLDER)
+    for sub_folder in ("images", "video", "logo"):
+        (SITE_FOLDER / sub_folder).mkdir(parents=True)
+
+    for name in sorted(set(IMAGE_PLACEHOLDER.findall(html))):
+        shutil.copy(PROJECT / "assets" / "images" / name, SITE_FOLDER / "images" / name)
+    for name in sorted(set(VIDEO_PLACEHOLDER.findall(html))) + ["cwg-hero-poster.jpg"]:
+        shutil.copy(PROJECT / "video" / name, SITE_FOLDER / "video" / name)
+    for name in ("cwg-auto-logo-cream.png", "cwg-auto-logo-dark.png"):
+        shutil.copy(PROJECT / "assets" / "logo" / name, SITE_FOLDER / "logo" / name)
+    shutil.copy(PROJECT / "wordpress" / "site.css", SITE_FOLDER / "site.css")
+
+    page = build_page(html, "images/", "video/", "site.css", "logo/")
+    (SITE_FOLDER / "index.html").write_text(page, encoding="utf-8")
 
 
 def main():
@@ -201,6 +254,9 @@ def main():
 
     print("Wrote", WORDPRESS_OUT.relative_to(PROJECT))
     print("Wrote", PREVIEW_OUT.relative_to(PROJECT))
+
+    build_site_folder(clean)
+    print("Wrote", SITE_FOLDER.relative_to(PROJECT), "(the website for Vercel)")
 
 
 if __name__ == "__main__":
