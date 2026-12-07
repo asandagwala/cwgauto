@@ -50,7 +50,9 @@ Anyone (person or AI agent) should be able to continue from this file alone.
   were removed, leaving 14 photos.
 - Contact details come from the **official letterhead**. It is newer than the
   company profile, so it wins where they differ:
-  - Emails: `admin@cwgauto.co.za` (admin), `charlton@cwgauto.co.za` (finance).
+  - Emails: `admin@cwgauto.co.za` (admin), `charltongouws@gmail.com` (finance).
+    The owner replaced the letterhead's `charlton@cwgauto.co.za` with the Gmail
+    address on 2026-12-07.
     The profile says `.com`, which is out of date.
   - Address: **8 Kinnear Street**, Beaufort West (the profile says "Kinear").
   - Phones: 063 972 4186 (main, used on all Call buttons), 071 747 2814.
