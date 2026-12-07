@@ -138,7 +138,22 @@ stops the hero script from finding `make_promo_video.py`.
    signed in (`npx vercel login`); `npx vercel whoami` shows who is signed in.
 4. Commit the changes (including `site/`) to git.
 
-**Custom domain (DNS is on Cloudflare):** add the domain in Vercel (Project →
+**Domain status (2026-12-07):** `cwgauto.co.za` and `www.cwgauto.co.za` are
+both attached to the Vercel project. To finish, the owner must add these two
+records in Cloudflare → cwgauto.co.za → DNS → Records:
+
+| Type  | Name  | Target                                | Proxy status        |
+|-------|-------|---------------------------------------|---------------------|
+| CNAME | `@`   | `38ba0a00c5b0e93a.vercel-dns-017.com` | DNS only (grey cloud) |
+| CNAME | `www` | `38ba0a00c5b0e93a.vercel-dns-017.com` | DNS only (grey cloud) |
+
+Then run `npx vercel domains verify cwgauto.co.za` (and the same for `www.`).
+Email is on **Zoho** (MX `mx.zoho.com`, `mx2.zoho.com`, `mx3.zoho.com`). Leave those
+records and any TXT records alone. Ignore Vercel's suggestion to switch
+nameservers to `ns1/ns2.vercel-dns.com`, because that would move all DNS away
+from Cloudflare.
+
+**Custom domain, general steps (DNS is on Cloudflare):** add the domain in Vercel (Project →
 Settings → Domains, or `npx vercel domains add <domain>`). Then, in Cloudflare
 DNS, add the records Vercel shows. Usually that's an `A` record for the bare
 domain pointing to Vercel's IP, and a `CNAME` for `www` pointing to Vercel.
@@ -185,7 +200,7 @@ Site: https://asandagwala-ydewp.wordpress.com (admin: `/wp-admin/`).
 - [ ] Put the page on WordPress.com (steps above). Someone must sign in to
       WordPress.com first. Check which plan the site is on (video + CSS need paid).
 - [ ] Style the theme header (see-through, logo left, menu right) and footer to match.
-- [ ] Domain: the page assumes `cwgauto.co.za` for email. Confirm the website domain.
+- [ ] Add the two Cloudflare DNS records above, then verify (site goes live on cwgauto.co.za).
 - [ ] Engine-assembly animation (parts flying together, from the exploded-engine
       image the owner sent): waiting for the image to be saved as a file.
 - [ ] Link the real Google Business profile from the reviews section.
