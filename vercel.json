@@ -7,7 +7,58 @@
   "headers": [
     {
       "source": "/(images|video|logo)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.cwgauto.co.za"
+        }
+      ],
+      "destination": "https://cwgauto.co.za/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.cwgauto.co.za"
+        }
+      ],
+      "destination": "https://cwgauto.co.za/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "cwgauto.vercel.app"
+        }
+      ],
+      "destination": "https://cwgauto.co.za/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "cwgauto.vercel.app"
+        }
+      ],
+      "destination": "https://cwgauto.co.za/:path+",
+      "permanent": true
     }
   ]
 }

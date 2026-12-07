@@ -54,6 +54,18 @@
   margin-top: 0;
 }
 
+/* Text only for search engines and screen readers (blind visitors).
+   It is in the page but takes up no space on screen. WordPress themes
+   use this same class name. */
+.screen-reader-text {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Make the whole page black (no white strips above or below). */
 body:has(.cwg-site) {
   background: #0a0a0b;

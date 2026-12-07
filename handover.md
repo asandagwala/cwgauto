@@ -4,6 +4,25 @@ Anyone (person or AI agent) should be able to continue from this file alone.
 
 ## What has been done (newest first)
 
+### 2026-12-07 (late night): SEO (being found on Google)
+- **One main address:** `www.cwgauto.co.za` and `cwgauto.vercel.app` now
+  permanently redirect (308) to **https://cwgauto.co.za/** (rules in
+  `vercel.json`). The page also names it as its "canonical" address.
+- **Business details for Google** ("structured data", type `AutoRepair`):
+  name, address, phone, email, logo and all 8 services. It's built from the
+  `BUSINESS` dictionary in `tools/build_page.py`. Opening hours are left
+  out until the owner confirms them.
+- **Link previews** (WhatsApp, Facebook, LinkedIn, X): a 1200 x 630 picture
+  made by `tools/make_share_image.py` → `assets/share/cwg-auto-share.jpg`,
+  served as `/share.jpg`.
+- `robots.txt` and `sitemap.xml` are written into `site/` by the build.
+- The heading "Minimise downtime." carries hidden extra words for Google
+  and screen readers ("…vehicle service, repairs and 24/7 roadside
+  assistance in Beaufort West"), using the `screen-reader-text` class. It
+  looks the same on screen.
+- Photos load only when they scroll near (`loading="lazy"`), so the first
+  screen appears faster. Page language is set to South African English (`en-ZA`).
+
 ### 2026-12-07 (night): LIVE on Vercel instead of WordPress
 - The WordPress.com site is on the **free plan**, which can't upload video or
   add custom CSS. So the owner chose to host the site on **Vercel** instead.
@@ -193,6 +212,15 @@ Site: https://asandagwala-ydewp.wordpress.com (admin: `/wp-admin/`).
    width to about 120 px. Use the dark version anywhere the background is light.
 
 ## Unfinished / next steps
+- [ ] **Google Search Console** (owner, free): add `cwgauto.co.za` as a domain
+      property, verify it with the TXT record Google gives (add it in Cloudflare
+      DNS, without touching the Zoho email records), then submit
+      `https://cwgauto.co.za/sitemap.xml`.
+- [ ] **Google Business Profile:** set its website to https://cwgauto.co.za. This
+      matters most for "mechanic near me" searches. Then link the profile from
+      the reviews section.
+- [ ] Confirm workshop opening hours, then add `openingHours` to `BUSINESS` in
+      `tools/build_page.py`.
 - [ ] Optional: a true vector logo file, for print and signage (the current SVG
       holds a picture).
 - [ ] Optional: put the logo into the promo video (`tools/make_promo_video.py`

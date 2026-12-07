@@ -29,6 +29,10 @@ WORDPRESS_OUT = PROJECT / "wordpress" / "homepage.html"
 PREVIEW_OUT = PROJECT / "preview" / "index.html"
 SITE_FOLDER = PROJECT / "site"
 
+# The website's main address. Search engines are told this is the one true
+# address of the page (www.cwgauto.co.za redirects here, see vercel.json).
+SITE_URL = "https://cwgauto.co.za/"
+
 # Where WordPress.com keeps uploaded photos. Photos uploaded in
 # December 2026 land in .../uploads/2026/12/. If you upload them in
 # another month, check one photo's address in the Media Library and
@@ -115,7 +119,7 @@ def add_preview_layout_classes(html):
 # Words in capitals (CSS_PATH, LOGO_PATH...) are swapped for real values,
 # because the preview and the live site keep their files in different places.
 PAGE_SHELL = """<!DOCTYPE html>
-<html lang="en">
+<html lang="en-ZA">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -123,6 +127,30 @@ PAGE_SHELL = """<!DOCTYPE html>
 <meta name="description" content="CWG Auto in Beaufort West on the N1: servicing, diagnostics, engine, brake and electrical repairs for cars, bakkies, buses and trucks, plus 24/7 roadside assistance. Call 063 972 4186.">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" type="image/png" href="FAVICON_PATH">
+<!-- SEO: the one official address of this page, so Google doesn't treat
+     cwgauto.co.za, www.cwgauto.co.za and cwgauto.vercel.app as copies. -->
+<link rel="canonical" href="https://cwgauto.co.za/">
+<!-- Link previews on WhatsApp, Facebook, LinkedIn ("Open Graph") and X. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CWG Auto">
+<meta property="og:locale" content="en_ZA">
+<meta property="og:url" content="https://cwgauto.co.za/">
+<meta property="og:title" content="CWG Auto | Vehicle repairs &amp; 24/7 roadside assistance, Beaufort West">
+<meta property="og:description" content="Servicing, diagnostics and repairs for cars, bakkies, buses and heavy trucks on the N1 in Beaufort West, plus 24/7 roadside assistance. Call 063 972 4186.">
+<meta property="og:image" content="https://cwgauto.co.za/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CWG Auto logo over a heavy truck at the Beaufort West workshop">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Business details in a format Google reads ("structured data"). It can
+     show the address, phone number and services in search results. -->
+<script type="application/ld+json">
+BUSINESS_DATA
+</script>
+<!-- Start connecting to the font and style servers early: the page shows sooner. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com">
 <!-- WordPress's own block styles, so the preview matches the real site closely. -->
 <link rel="stylesheet" href="https://unpkg.com/@wordpress/block-library@9/build-style/common.css">
 <link rel="stylesheet" href="https://unpkg.com/@wordpress/block-library@9/build-style/style.css">
@@ -185,6 +213,58 @@ CONTENT
 """
 
 
+# Facts here must match the company profile and letterhead. Opening hours
+# are left out on purpose: we only know roadside help is 24/7, not the
+# workshop's hours. Add "openingHours" once the owner confirms them.
+SERVICES = [
+    "Engine repairs and overhauls",
+    "Routine servicing (minor and major)",
+    "Brake, clutch and suspension repairs",
+    "Electrical fault-finding and repairs",
+    "Advanced diagnostic testing",
+    "Truck and bus repairs",
+    "Fleet maintenance contracts",
+    "24/7 emergency roadside and breakdown assistance",
+]
+BUSINESS = {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "@id": SITE_URL + "#business",
+    "name": "CWG Auto",
+    "legalName": "CWG Auto (Pty) Ltd",
+    "url": SITE_URL,
+    "logo": SITE_URL + "logo/cwg-auto-logo-dark.png",
+    "image": SITE_URL + "share.jpg",
+    "description": "Vehicle servicing, diagnostics and repairs for cars, bakkies, buses and heavy "
+                   "trucks in Beaufort West on the N1, with 24/7 emergency roadside assistance.",
+    "telephone": "+27639724186",
+    "email": "admin@cwgauto.co.za",
+    "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "8 Kinnear Street",
+        "addressLocality": "Beaufort West",
+        "addressRegion": "Western Cape",
+        "addressCountry": "ZA",
+    },
+    "areaServed": ["Beaufort West", "Central Karoo", "N1 highway"],
+    "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Services",
+        "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": name}}
+            for name in SERVICES
+        ],
+    },
+}
+
+
+def add_lazy_loading(html):
+    """Tell the browser to load photos only when they are about to scroll
+    into view. The first screen (the film) then appears much faster, which
+    Google also rewards. Every photo in the page content is below the film."""
+    return html.replace("<img ", '<img loading="lazy" decoding="async" ')
+
+
 def build_page(html, image_folder, video_folder, css_path, logo_folder):
     """Make a complete web page (shell + content) with the given file paths."""
     html = IMAGE_PLACEHOLDER.sub(lambda match: image_folder + match.group(1), html)
@@ -193,7 +273,9 @@ def build_page(html, image_folder, video_folder, css_path, logo_folder):
     html = html.replace('<video class="wp-block-cover__video-background',
                         f'<video poster="{video_folder}cwg-hero-poster.jpg" class="wp-block-cover__video-background')
     html = add_preview_layout_classes(html)
+    html = add_lazy_loading(html)
     page = PAGE_SHELL.replace("CONTENT", html)
+    page = page.replace("BUSINESS_DATA", json.dumps(BUSINESS, indent=2, ensure_ascii=False))
     page = page.replace("CSS_PATH", css_path)
     page = page.replace("LOGO_PATH", logo_folder + "cwg-auto-logo-cream.png")
     page = page.replace("FAVICON_PATH", logo_folder + "cwg-auto-logo-dark.png")
@@ -220,6 +302,17 @@ def build_site_folder(html):
     for name in ("cwg-auto-logo-cream.png", "cwg-auto-logo-dark.png"):
         shutil.copy(PROJECT / "assets" / "logo" / name, SITE_FOLDER / "logo" / name)
     shutil.copy(PROJECT / "wordpress" / "site.css", SITE_FOLDER / "site.css")
+    shutil.copy(PROJECT / "assets" / "share" / "cwg-auto-share.jpg", SITE_FOLDER / "share.jpg")
+
+    # robots.txt: search engines may read everything, and here is the sitemap.
+    (SITE_FOLDER / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n\nSitemap: " + SITE_URL + "sitemap.xml\n", encoding="utf-8")
+    # sitemap.xml: the list of pages on the site (just the one, for now).
+    (SITE_FOLDER / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"  <url><loc>{SITE_URL}</loc></url>\n"
+        "</urlset>\n", encoding="utf-8")
 
     page = build_page(html, "images/", "video/", "site.css", "logo/")
     (SITE_FOLDER / "index.html").write_text(page, encoding="utf-8")
