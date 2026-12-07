@@ -15,15 +15,17 @@
    THE LOOK
      Black, charcoal, cream text and champagne gold. Headings in a thin
      italic serif (Cormorant Garamond), small text in a clean sans-serif
-     (Inter) with wide letter spacing.
+     (Inter). The layout ideas (photo tiles with round arrow buttons,
+     framed photos, icon features, a lighter intro box) are inspired by
+     westcoasttire.com.
 
    THE MOVEMENT
      1. On load: the opening film fades up and the headline is revealed.
-     2. While scrolling: photos settle from a slight zoom, text rises in,
-        the big sentence "lights up" line by line, and the workshop
-        photos glide sideways. This uses scroll-driven animations
+     2. While scrolling: text and cards rise in, and framed photos
+        settle from a slight zoom. This uses scroll-driven animations
         (Chrome, Edge, Safari 26+). Other browsers just show everything.
-     3. People who ask their device for "reduced motion" get none of it.
+     3. On hover: service photos zoom and their arrow turns gold.
+     4. People who ask their device for "reduced motion" get none of it.
    ===================================================================== */
 
 /* Web fonts from Google Fonts. If they can't load, Georgia/Arial are used. */
@@ -47,6 +49,10 @@
   line-height: 1.7;
   color: var(--cwg-cream);
 }
+/* Space between blocks inside groups (WordPress adds some too). */
+.cwg-site p {
+  margin-top: 0;
+}
 
 /* Make the whole page black (no white strips above or below). */
 body:has(.cwg-site) {
@@ -60,8 +66,8 @@ body:has(.cwg-site) {
 
 .cwg-site h1,
 .cwg-site h2,
-.cwg-statement,
-.cwg-quote,
+.cwg-site h3,
+.cwg-review,
 .cwg-figure-number {
   font-family: var(--cwg-serif);
   font-style: italic;
@@ -130,13 +136,21 @@ body:has(.cwg-site) {
 .cwg-site .wp-element-button:hover {
   transform: translateY(-2px);
 }
-/* "Ghost" button: just an outline. */
-.cwg-ghost .wp-element-button {
+/* Solid button: cream with black text (like West Coast Tire's white buttons). */
+.cwg-solid .wp-element-button {
+  background: var(--cwg-cream);
+  color: var(--cwg-black);
+}
+.cwg-solid .wp-element-button:hover {
+  background: var(--cwg-gold);
+}
+/* Outline button: just a thin border. */
+.cwg-outline .wp-element-button {
   background: transparent;
   color: var(--cwg-cream);
   border: 1px solid rgba(242, 239, 232, 0.35);
 }
-.cwg-ghost .wp-element-button:hover {
+.cwg-outline .wp-element-button:hover {
   border-color: var(--cwg-gold);
   color: var(--cwg-gold);
 }
@@ -191,7 +205,7 @@ body:has(.cwg-site) {
 .cwg-hero .wp-block-cover__image-background {
   animation: cwg-fade 2.4s ease both;
 }
-.cwg-kicker {
+.cwg-hero .cwg-kicker {
   animation: cwg-track-in 1.8s 0.4s var(--cwg-ease) both;
 }
 .cwg-hero h1 {
@@ -206,40 +220,207 @@ body:has(.cwg-site) {
 
 
 /* =====================================================================
-   2. STORY SENTENCE
+   SHARED: section headings and framed photos
    ===================================================================== */
 
-.cwg-statement {
+/* The big heading of each section. */
+.cwg-site .cwg-title {
+  font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+  line-height: 1.05;
+  margin-bottom: 24px;
+}
+
+/* A photo with a thin gold frame offset behind it (a West Coast Tire
+   idea). The frame is drawn by ::before, so no extra block is needed. */
+.cwg-framed {
+  position: relative;
+  margin: 0 0 24px 24px !important;
+}
+.cwg-framed::before {
+  content: "";
+  position: absolute;
+  inset: -24px 24px 24px -24px;   /* up and to the left of the photo */
+  border: 1px solid var(--cwg-gold);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.cwg-framed-right {
+  margin: 0 24px 24px 0 !important;
+}
+.cwg-framed-right::before {
+  inset: -24px -24px 24px 24px;   /* up and to the right instead */
+}
+.cwg-framed img {
+  position: relative;   /* sits on top of the frame line */
+}
+
+
+/* =====================================================================
+   2. INTRO BAND (a lighter box with one sentence)
+   ===================================================================== */
+
+.cwg-site .cwg-band {
+  background: #1c1c20;
+  border: 1px solid var(--cwg-line);
+  padding: clamp(32px, 5vw, 56px) clamp(24px, 6vw, 96px);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.7;
   color: var(--cwg-cream);
 }
 
 
 /* =====================================================================
-   3 + 7. FULL-SCREEN CHAPTERS (services, crew)
+   3. WHY CWG (three features with gold line icons)
    ===================================================================== */
 
-.cwg-chapter {
-  overflow: hidden;
+.cwg-site .cwg-feature h3 {
+  font-size: 1.8rem;
+  line-height: 1.15;
+  margin: 0 0 12px;
 }
-/* A soft dark fade at the bottom, where the text sits. */
-.cwg-chapter .wp-block-cover__background {
-  background: linear-gradient(180deg, rgba(10, 10, 11, 0.15) 0%, rgba(10, 10, 11, 0.85) 100%) !important;
-  opacity: 1 !important;
+/* The icon is a small drawing (SVG) used as a mask, so it can be any
+   colour: here it takes the gold background colour. */
+.cwg-feature::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 22px;
+  background: var(--cwg-gold);
+  -webkit-mask: var(--cwg-icon) center / contain no-repeat;
+  mask: var(--cwg-icon) center / contain no-repeat;
 }
-.cwg-chapter h2 {
-  margin-bottom: 20px;
+/* A vehicle lift (truck on a ramp). */
+.cwg-icon-lift {
+  --cwg-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M4 30h26V16H4zM30 22h8l6 6v2H30'/%3E%3Ccircle cx='11' cy='33' r='3'/%3E%3Ccircle cx='36' cy='33' r='3'/%3E%3Cpath d='M2 42h44M10 42v-6M38 42v-6'/%3E%3C/svg%3E");
 }
-/* The team photo is busy (five people side by side), so the text needs
-   a darker corner behind it: dark at the bottom-left, clear elsewhere. */
-.cwg-crew .wp-block-cover__background {
-  background:
-    radial-gradient(ellipse at 0% 100%, rgba(10, 10, 11, 0.92) 0%, rgba(10, 10, 11, 0) 60%),
-    linear-gradient(180deg, rgba(10, 10, 11, 0) 40%, rgba(10, 10, 11, 0.8) 100%) !important;
+/* A magnifying glass over a pulse line (diagnostics). */
+.cwg-icon-scan {
+  --cwg-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='20' cy='20' r='14'/%3E%3Cpath d='M30 30l14 14M10 21h5l3-6 4 11 3-5h5'/%3E%3C/svg%3E");
+}
+/* A clock (24/7). */
+.cwg-icon-clock {
+  --cwg-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='24' cy='24' r='19'/%3E%3Cpath d='M24 12v12l8 5'/%3E%3C/svg%3E");
 }
 
 
 /* =====================================================================
-   4. FIGURES
+   4. SERVICES (photo tiles with a round arrow, text underneath)
+   ===================================================================== */
+
+.cwg-tile {
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+/* Dark fade at the bottom of each photo, so the white title reads well. */
+.cwg-tile .wp-block-cover__background {
+  background: linear-gradient(180deg, rgba(10, 10, 11, 0) 35%, rgba(10, 10, 11, 0.9) 100%) !important;
+  opacity: 1 !important;
+}
+.cwg-tile .wp-block-cover__image-background {
+  transition: transform 1.2s var(--cwg-ease);
+}
+.cwg-service:hover .cwg-tile .wp-block-cover__image-background {
+  transform: scale(1.07);
+}
+/* Title on the left, arrow on the right, both at the bottom. */
+.cwg-tile .wp-block-cover__inner-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+.cwg-site .cwg-tile h3 {
+  font-size: 1.65rem;
+  line-height: 1.1;
+  margin: 0;
+}
+/* The round arrow button. */
+.cwg-site .cwg-arrow {
+  margin: 0;
+  flex-shrink: 0;
+}
+.cwg-arrow a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cwg-cream);
+  color: var(--cwg-black) !important;
+  font-size: 20px;
+  line-height: 1;
+  transition: background-color 0.3s ease, transform 0.4s var(--cwg-ease);
+}
+.cwg-service:hover .cwg-arrow a,
+.cwg-arrow a:focus {
+  background: var(--cwg-gold);
+  transform: rotate(-45deg);
+}
+.cwg-service > p {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+
+/* =====================================================================
+   5. WORKSHOP (facilities list with gold ticks)
+   ===================================================================== */
+
+.cwg-ticks {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+}
+.cwg-ticks li {
+  position: relative;
+  padding: 12px 0 12px 34px;
+  border-bottom: 1px solid var(--cwg-line);
+  color: var(--cwg-cream);
+}
+/* A small gold tick, drawn with two borders of a rotated box. */
+.cwg-ticks li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 17px;
+  width: 7px;
+  height: 13px;
+  border-right: 2px solid var(--cwg-gold);
+  border-bottom: 2px solid var(--cwg-gold);
+  transform: rotate(45deg);
+}
+
+
+/* =====================================================================
+   6. WHO WE WORK FOR (cards)
+   ===================================================================== */
+
+.cwg-client {
+  border: 1px solid var(--cwg-line);
+  border-top: 2px solid var(--cwg-gold);
+  padding: 28px;
+  background: #16161a;
+  transition: transform 0.4s var(--cwg-ease), border-color 0.3s ease;
+}
+.cwg-client:hover {
+  transform: translateY(-6px);
+  border-color: rgba(201, 169, 110, 0.6);
+}
+.cwg-site .cwg-client h3 {
+  font-size: 1.6rem;
+  margin: 0 0 10px;
+}
+.cwg-site .cwg-client p {
+  font-size: 15px;
+  margin: 0;
+}
+
+
+/* =====================================================================
+   7. FIGURES
    ===================================================================== */
 
 .cwg-figure {
@@ -252,73 +433,47 @@ body:has(.cwg-site) {
   color: var(--cwg-gold);
   margin-bottom: 18px;
 }
-.cwg-site .cwg-figure .cwg-label {
+.cwg-site .cwg-figure-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
   color: var(--cwg-muted);
   margin: 0;
 }
 
 
 /* =====================================================================
-   5. FLEET (two tall photos, the second one lower)
+   9. REVIEWS (quote cards)
    ===================================================================== */
 
-.cwg-site .wp-element-caption {
-  font-size: 10px;
-  letter-spacing: 0.32em;
+.cwg-site .cwg-review {
+  font-size: clamp(1.35rem, 2vw, 1.6rem);
+  line-height: 1.4;
+  color: var(--cwg-cream);
+  background: #111113;
+  border: 1px solid var(--cwg-line);
+  padding: 36px 32px 72px;
+  margin: 0;
+  position: relative;
+}
+/* "★★★★★ Google review" written under each quote by the CSS. */
+.cwg-review::after {
+  content: "★★★★★  Google review";
+  position: absolute;
+  left: 32px;
+  bottom: 28px;
+  font-family: var(--cwg-sans);
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--cwg-muted);
-  text-align: left;
-  margin-top: 14px;
-}
-@media (min-width: 782px) {
-  .cwg-tall-b {
-    margin-top: 140px;
-  }
+  color: var(--cwg-gold);
 }
 
 
 /* =====================================================================
-   6. THE CRAFT (photo strip)
-   ===================================================================== */
-
-.cwg-craft {
-  overflow: hidden;
-}
-.cwg-frame {
-  width: min(380px, 78vw);
-  flex-shrink: 0;
-}
-.cwg-frame img {
-  transition: transform 1.2s var(--cwg-ease), filter 0.6s ease;
-  filter: grayscale(0.35);
-}
-.cwg-frame {
-  overflow: hidden;
-}
-.cwg-frame:hover img {
-  transform: scale(1.06);
-  filter: grayscale(0);
-}
-
-
-/* =====================================================================
-   8. VOICES
-   ===================================================================== */
-
-.cwg-quote {
-  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
-  line-height: 1.3;
-  color: var(--cwg-cream) !important;
-  padding: 56px 0;
-  border-bottom: 1px solid var(--cwg-line);
-}
-.cwg-quote:last-child {
-  border-bottom: 0;
-}
-
-
-/* =====================================================================
-   9. CONTACT
+   10. CONTACT
    ===================================================================== */
 
 .cwg-phone {
@@ -375,27 +530,6 @@ body:has(.cwg-site) {
   from { transform: scale(1.18); }
   to   { transform: scale(1); }
 }
-/* The big sentence goes from dim to bright, top line first. */
-@keyframes cwg-light-up {
-  from { background-position: 0 100%; }
-  to   { background-position: 0 0; }
-}
-/* The workshop strip glides from right to left. */
-@keyframes cwg-glide {
-  from { transform: translateX(12vw); }
-  to   { transform: translateX(-28vw); }
-}
-/* Gentle up/down drift at different speeds = depth. */
-@keyframes cwg-drift-slow {
-  from { transform: translateY(60px); }
-  to   { transform: translateY(-60px); }
-}
-@keyframes cwg-drift-fast {
-  from { transform: translateY(140px); }
-  to   { transform: translateY(-140px); }
-}
-
-
 /* =====================================================================
    SCROLL-DRIVEN MOVEMENT (only in browsers that support it)
    "animation-timeline: view()" = play the animation as the element
@@ -404,58 +538,40 @@ body:has(.cwg-site) {
 
 @supports (animation-timeline: view()) {
 
-  /* Chapter photos settle from a zoom as you scroll past them. */
-  .cwg-chapter .wp-block-cover__image-background {
-    animation: cwg-settle linear both;
-    animation-timeline: view();
-    animation-range: cover 0% cover 100%;
-  }
-  /* Chapter text rises in. */
-  .cwg-chapter .wp-block-cover__inner-container > *,
-  .cwg-fleet .wp-block-column:first-child > *,
-  .cwg-craft > .cwg-label,
-  .cwg-craft > h2,
+  /* Headings, text, cards and tiles rise in as they come into view. */
+  .cwg-band,
+  .cwg-why .wp-block-column > *,
+  .cwg-feature,
+  .cwg-services > .cwg-kicker,
+  .cwg-services .wp-block-column > *,
+  .cwg-service,
+  .cwg-workshop .wp-block-column:last-child > *,
+  .cwg-clients .cwg-title,
+  .cwg-client,
   .cwg-figure,
-  .cwg-quote,
+  .cwg-team .wp-block-column:first-child > *,
+  .cwg-reviews > *,
+  .cwg-review,
   .cwg-contact .wp-block-cover__inner-container > * {
     animation: cwg-fade-up linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 30%;
+    animation-range: entry 0% cover 25%;
   }
 
-  /* The story sentence lights up line by line: the text is "painted"
-     with a gradient (bright on top, dim below) that slides as you scroll. */
-  .cwg-statement {
-    color: transparent !important;
-    background-image: linear-gradient(180deg,
-      var(--cwg-cream) 0%, var(--cwg-cream) 50%,
-      rgba(242, 239, 232, 0.16) 50%, rgba(242, 239, 232, 0.16) 100%);
-    background-size: 100% 200%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    animation: cwg-light-up linear both;
-    animation-timeline: view();
-    animation-range: cover 15% cover 60%;
+  /* Framed photos settle from a slight zoom while you scroll past. */
+  .cwg-framed {
+    overflow: visible;
   }
+  .cwg-framed img {
+    animation: cwg-settle-small linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 60%;
+  }
+}
 
-  /* Fleet photos drift at different speeds, so they feel layered. */
-  .cwg-tall-a {
-    animation: cwg-drift-slow linear both;
-    animation-timeline: view();
-  }
-  .cwg-tall-b {
-    animation: cwg-drift-fast linear both;
-    animation-timeline: view();
-  }
-
-  /* Workshop strip: one long row that glides sideways while you scroll. */
-  .cwg-strip {
-    flex-wrap: nowrap !important;
-    width: max-content;
-    animation: cwg-glide linear both;
-    animation-timeline: view();
-    animation-range: cover 0% cover 100%;
-  }
+@keyframes cwg-settle-small {
+  from { transform: scale(1.08); opacity: 0.4; }
+  to   { transform: scale(1); opacity: 1; }
 }
 
 
@@ -465,18 +581,10 @@ body:has(.cwg-site) {
 
 @media (prefers-reduced-motion: reduce) {
   .cwg-site,
-  .cwg-site * ,
+  .cwg-site *,
+  .cwg-site *::before,
   .cwg-site *::after {
     animation: none !important;
     transition: none !important;
-  }
-  .cwg-statement {
-    color: var(--cwg-cream) !important;
-    background: none;
-  }
-  /* Without the gliding, let the workshop photos wrap onto new rows. */
-  .cwg-strip {
-    flex-wrap: wrap !important;
-    width: auto;
   }
 }

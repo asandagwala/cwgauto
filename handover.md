@@ -4,34 +4,45 @@ Anyone (person or AI agent) should be able to continue from this file alone.
 
 ## What has been done (newest first)
 
-### 2026-12-07 (later): design 2 + movement
-- The owner said the first design "looks horrible" and asked for a different layout
-  with no photo used twice. **Design 2** replaced it:
-  - Mostly light (white / warm grey) with black text and CWG orange.
-  - Split hero: text on the left, big photo on the right.
-  - Stats band, alternating service rows, a 2 × 2 workshop grid, a fleet
-    photo strip, a wide team photo, review cards and an orange contact section.
-  - **Every photo appears once.** `tools/build_page.py` now warns if one repeats.
-  - Three near-copies were removed from `assets/images/`: a second photo of
-    truck 63 and two extra team photos. 14 photos remain, and all are used.
-- The owner then asked for "movements and creative dynamics". Added:
-  - `wordpress/animations.css`: the hero animates in on load. An orange services
-    ticker scrolls sideways. Photos wipe, pop or rise into view as you scroll,
-    and photos, cards and buttons react on hover. The Call button pulses.
-  - A **parallax** breakdown banner: the photo stays still while the page scrolls.
-    This is built into WordPress, so it needs no CSS.
-  - Each page section has a class name (`cwg-hero`, `cwg-services`…) that
-    the CSS uses to find it.
-  - Everything is switched off for visitors who ask their device for reduced
-    motion. Browsers that don't support scroll animations just show the content.
+### 2026-12-07 (evening): design 5 "Cinematic workshop" (current)
+- The owner loves the opening film from design 4 (screen recording) and also
+  loves the homepage of westcoasttire.com, but said design 4 had **too little
+  text about the services**. Design 5 combines both:
+  - **Opening kept from design 4:** full-screen film of real CWG trucks,
+    "Minimise downtime." in a thin italic serif, "Maximise performance." in gold.
+  - **Below it, West Coast Tire's structure:** a lighter intro box, "What makes
+    CWG Auto different?" with three gold line icons, **all 8 services from the
+    company profile as photo tiles with a round arrow button and a paragraph
+    each**, a workshop section with a gold offset frame and the facilities list,
+    "who we work for" cards, numbers, team, review cards and contact.
+  - Inspired by West Coast Tire's layout, not copied: our own text, photos and colours.
+  - Every photo is still used **once**: 3 in the film and 11 on the page.
+- **Official logo received** (as a pasted picture, not a file): a wide, bold
+  "CWG" with "AUTO" between two thin lines underneath. The preview header
+  imitates it with the free Google font *Michroma*. The real file is still
+  needed for WordPress (see unfinished work).
+- Design 4 (cinematic, every section a full-screen photo) is in commit `fc2f808`.
+
+### 2026-12-07 (afternoon): videos, no more orange
+- The owner said orange is "old school", so it was replaced everywhere by
+  **champagne gold `#c9a96e`** on black/charcoal with cream text.
+- `tools/make_promo_video.py` makes `video/cwg-promo.mp4`, a 16-second promo
+  (a website mock-up in the style of a concept video the owner liked) using the
+  real CWG photos and team.
+- `tools/make_hero_video.py` makes `video/cwg-hero-loop.mp4` (2.4 MB, 16.8 s,
+  silent, seamless loop) plus `video/cwg-hero-poster.jpg`. It uses three truck
+  photos with slow camera moves, a dark warm colour grade and crossfades.
+- Design 3 (a "truck dashboard" idea) was tried and dropped. It was never committed.
 
 ### 2026-12-07 (earlier)
-- First homepage design (dark), WordPress-block build pipeline, photos
-  resized with GPS data stripped (`tools/prepare_images.py`).
+- Design 1 (dark/orange) and design 2 (light, with movement) were rejected
+  ("horrible", "not creative"). They are in git history (`17928a8`, `aa6442a`).
+- Photos resized, with GPS data stripped (`tools/prepare_images.py`). Near-copies
+  were removed, leaving 14 photos.
 - Contact details come from the **official letterhead**. It is newer than the
-  company profile, so where they differ the letterhead wins:
+  company profile, so it wins where they differ:
   - Emails: `admin@cwgauto.co.za` (admin), `charlton@cwgauto.co.za` (finance).
-    The profile says `.com`; that is out of date.
+    The profile says `.com`, which is out of date.
   - Address: **8 Kinnear Street**, Beaufort West (the profile says "Kinear").
   - Phones: 063 972 4186 (main, used on all Call buttons), 071 747 2814.
 
@@ -42,69 +53,93 @@ WordPress saves every page as HTML with special comments such as
 button…), so the page stays editable with clicks in the WordPress editor.
 
 ```
-wordpress/homepage.template.html   <- EDIT THIS: text, layout, colours
+wordpress/homepage.template.html   <- EDIT THIS: text, layout
         |
         |  python tools/build_page.py
         v
-wordpress/homepage.html            <- paste into WordPress (photos point at Media Library)
-preview/index.html                 <- look at it locally (photos point at assets/images)
+wordpress/homepage.html            <- paste into WordPress (media point at the Media Library)
+preview/index.html                 <- look at it locally (media point at assets/ and video/)
 
-wordpress/animations.css           <- movement; paste into WordPress "Additional CSS"
+wordpress/site.css                 <- fonts, gold details, icons, movement; paste into "Additional CSS"
 ```
 
-- `{{img:file.jpg}}` in the template is a photo placeholder.
-- Only standard WordPress blocks are used, with colours set on each block, so
-  the page looks complete even without `animations.css`.
-- Sections, top to bottom, with their CSS class and link anchor:
-  hero (`cwg-hero`) → services ticker (`cwg-marquee`) → stats (`cwg-stats`) →
-  services (`cwg-services`, `#services`) → who we work for (`cwg-audience`) →
-  breakdown banner (`cwg-banner`) → workshop (`cwg-workshop`, `#workshop`) →
-  fleet photos (`cwg-fleet`, `#work`) → team (`cwg-team`, `#team`) →
-  reviews (`cwg-reviews`, `#reviews`) → contact (`cwg-contact`, `#contact`).
+- Placeholders: `{{img:file.jpg}}` is a photo from `assets/images/`, and
+  `{{video:file.mp4}}` is a film from `video/`.
+- The build warns if a photo is used twice or a file is missing.
+- Sections, top to bottom (CSS class, link anchor):
+  1. film hero (`cwg-hero`)
+  2. intro box (`cwg-band`)
+  3. why CWG (`cwg-why`, `#about`)
+  4. services (`cwg-services`, `#services`)
+  5. workshop (`cwg-workshop`, `#workshop`)
+  6. who we work for (`cwg-clients`, `#fleet`)
+  7. numbers (`cwg-figures`)
+  8. team (`cwg-team`, `#team`)
+  9. reviews (`cwg-reviews`, `#reviews`)
+  10. contact (`cwg-contact`, `#contact`)
+
   For menu links use e.g. `/#services`.
 - Do not put ordinary HTML comments (`<!-- note -->`) between blocks in the
-  template. WordPress would show them as a stray "Classic" block. Only the
-  `<!-- ==== label ==== -->` lines are safe, because the build removes them.
+  template, because WordPress would show them as a stray "Classic" block. Only
+  the `<!-- ==== label ==== -->` lines are safe, because the build removes them.
+- Fonts: Cormorant Garamond (italic headings) and Inter (text), loaded by `site.css`.
+- Movement: the film and headline fade in on load. Sections rise in as you
+  scroll (Chrome, Edge, Safari 26+). Service photos zoom and their arrow turns
+  gold on hover. All of it is switched off for "reduced motion" users.
 
 ### Preview locally
 ```
 python -m http.server 8790
 ```
 Then open http://localhost:8790/preview/index.html. (`.claude/launch.json` does
-the same for the Claude app's browser.) The preview header and fonts are only
-stand-ins. On WordPress the theme supplies the header, footer and fonts.
-The scroll animations need Chrome, Edge or Safari 26+ to be seen.
+the same for the Claude app's browser.) The see-through header in the preview
+is a stand-in. On WordPress, the theme's header has to be styled the same way.
+
+### Re-make the videos
+```
+pip install pillow imageio-ffmpeg
+python tools/make_hero_video.py
+python tools/make_promo_video.py
+```
+Run these from the project folder. Don't add Python's `-I` flag, because it
+stops the hero script from finding `make_promo_video.py`.
 
 ## Deploying to WordPress.com
 
 Site: https://asandagwala-ydewp.wordpress.com (admin: `/wp-admin/`).
 
-1. **Upload the photos:** WP Admin → Media → Add New → drag in all 14 files from
-   `assets/images/`.
-2. **Check one photo's address** in the Media Library. It should look like
+1. **Upload media:** WP Admin → Media → Add New. Drag in all 14 files from
+   `assets/images/`, plus `video/cwg-hero-loop.mp4` and `video/cwg-hero-poster.jpg`.
+   **Uploading video needs a paid WordPress.com plan.** Without one, the hero
+   can use the poster image instead. Change `{{video:…}}` to a photo cover.
+2. **Check one file's address** in the Media Library. It should look like
    `.../wp-content/uploads/2026/12/cwg-team-smiling.jpg`. If the year or month
    differs, change `MEDIA_BASE_URL` in `tools/build_page.py` and run
    `python tools/build_page.py`.
 3. **Open the homepage in the editor** → ⋮ (top right) → *Code editor* →
    select all → paste the whole of `wordpress/homepage.html` → *Exit code
-   editor* → *Save / Update*.
+   editor* → *Save*.
 4. If any block says "This block contains unexpected or invalid content",
    click *Attempt block recovery*.
-5. **Animations:** Appearance → Editor → Styles → ⋮ → *Additional CSS* → paste
-   all of `wordpress/animations.css` → Save. **This needs a WordPress.com plan
-   that includes custom CSS.** Without one, everything works except the
-   movement. The parallax banner still works.
-6. Logo: Site Editor → Header → Site Logo block → upload the new logo.
+5. **Styles:** Appearance → Editor → Styles → ⋮ → *Additional CSS* → paste
+   all of `wordpress/site.css` → Save. **This needs a plan that includes custom
+   CSS.** Without it, the page still works (colours are set on the blocks), but
+   the fonts, icons, arrows, frames and movement are missing.
+6. **Page template:** give the homepage a template with no page title and no
+   gaps, so the film starts at the very top. Make the header see-through over
+   the film, with a cream logo and menu.
+7. **Logo:** Site Editor → Header → Site Logo → upload the official logo
+   (a white or cream version for the dark header).
 
 ## Unfinished / next steps
+- [ ] **Official logo file.** We have only a pasted picture. Ask for the
+      original file (SVG or PNG with a transparent background) and a white version.
 - [ ] Put the page on WordPress.com (steps above). Someone must sign in to
-      WordPress.com first. Find out which plan the site is on (step 5).
-- [ ] **New logo file needed.** The new logo is the "CWG / — AUTO —" wordmark
-      on the letterhead. We only have a screenshot, not the file. Ask for a PNG
-      (transparent background, plus a white version for dark backgrounds).
-      The old gear logo in the profile is no longer used.
-- [ ] Style the theme header and footer to match (white header, black text,
-      orange accents) in Site Editor → Styles.
+      WordPress.com first. Check which plan the site is on (video + CSS need paid).
+- [ ] Style the theme header (see-through, logo left, menu right) and footer to match.
+- [ ] Domain: the page assumes `cwgauto.co.za` for email. Confirm the website domain.
+- [ ] Engine-assembly animation (parts flying together, from the exploded-engine
+      image the owner sent): waiting for the image to be saved as a file.
 - [ ] Link the real Google Business profile from the reviews section.
 - [ ] Check the WhatsApp button: it assumes 063 972 4186 is on WhatsApp.
 - [ ] Check the page on a real phone after it is live.
@@ -112,11 +147,11 @@ Site: https://asandagwala-ydewp.wordpress.com (admin: `/wp-admin/`).
 ## How to undo risky changes
 - **WordPress page content:** the editor keeps revisions. Open the page →
   Settings sidebar → *Revisions* → restore the version before the paste.
-- **Animations:** delete the text in *Additional CSS* (or a single section of
-  it). The page itself is unaffected.
-- **Photos:** deleting them from the Media Library breaks the page. Re-upload
-  from `assets/images/` if needed.
-- **Design 1:** still in git history (commit `17928a8`), for example
-  `git show 17928a8:wordpress/homepage.template.html`.
+- **Styles:** delete the text in *Additional CSS*. The page itself is unaffected.
+- **Media:** deleting files from the Media Library breaks the page. Re-upload
+  from `assets/images/` and `video/` if needed.
+- **Earlier designs:** in git history, for example
+  `git show fc2f808:wordpress/homepage.template.html` (design 4, cinematic) or
+  `aa6442a` (design 2) and `17928a8` (design 1).
 - **This repo:** every step is a small git commit. `git log` lists them, and
   `git revert <commit>` undoes one safely.
