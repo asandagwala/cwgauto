@@ -5,14 +5,13 @@ Anyone (person or AI agent) should be able to continue from this file alone.
 ## What has been done (newest first)
 
 ### 2026-12-07 (late night): Google reviews link
-- The reviews section has a **"Read all reviews on Google"** button. It opens
-  in a new tab and goes to a Google Maps search for "CWG Auto 8 Kinnear
-  Street Beaufort West", which shows the business profile and its reviews.
-- A web search couldn't find the exact profile link. When the owner sends it
-  (Google Maps → the CWG Auto profile → *Share* → *Copy link*), replace the
-  `href` of that button in `wordpress/homepage.template.html`. Also add it as
-  `"sameAs": ["<link>"]` to `BUSINESS` in `tools/build_page.py` so Google
-  connects the website to the profile.
+- The reviews section has a **"Read all reviews on Google"** button that opens
+  the official Google Business Profile in a new tab:
+  https://share.google/rsv92hN9daBzsI83a (it leads to Google's profile for
+  "CWG AUTO (PTY) LTD", Google id `/g/11thg34khc`).
+- The same link is in the business data (`"sameAs"` in `BUSINESS` in
+  `tools/build_page.py`), so Google knows the website and the profile are the
+  same business.
 
 ### 2026-12-07 (late night): phone menu
 - On phones (screens up to 700px wide) the header shows a menu button (three
@@ -248,8 +247,7 @@ Site: https://asandagwala-ydewp.wordpress.com (admin: `/wp-admin/`).
       DNS, without touching the Zoho email records), then submit
       `https://cwgauto.co.za/sitemap.xml`.
 - [ ] **Google Business Profile:** set its website to https://cwgauto.co.za. This
-      matters most for "mechanic near me" searches. Swap in the exact profile
-      link (see the reviews-link entry above).
+      matters most for "mechanic near me" searches.
 - [ ] Confirm workshop opening hours, then add `openingHours` to `BUSINESS` in
       `tools/build_page.py`.
 - [ ] Optional: a true vector logo file, for print and signage (the current SVG

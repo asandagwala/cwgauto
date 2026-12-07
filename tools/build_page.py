@@ -334,6 +334,9 @@ BUSINESS = {
         "addressCountry": "ZA",
     },
     "areaServed": ["Beaufort West", "Central Karoo", "N1 highway"],
+    # The official Google Business Profile: tells Google the website and the
+    # profile (with its reviews) belong to the same business.
+    "sameAs": ["https://share.google/rsv92hN9daBzsI83a"],
     "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Services",
