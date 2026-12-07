@@ -8,7 +8,8 @@ Anyone (person or AI agent) should be able to continue from this file alone.
 - The WordPress.com site is on the **free plan**, which can't upload video or
   add custom CSS. So the owner chose to host the site on **Vercel** instead.
   There, everything (film, fonts, movement) works for free.
-- **Live address: https://cwgauto.vercel.app** (Vercel project `cwgauto`,
+- **Live addresses: https://cwgauto.co.za and https://www.cwgauto.co.za**
+  (also https://cwgauto.vercel.app) (Vercel project `cwgauto`,
   account `asandagwala-2792`, team `asanda-dunn`).
 - `python tools/build_page.py` now also builds `site/`, the finished website:
   `index.html` plus copies of only the files it uses. It adds a footer, a page
@@ -138,16 +139,15 @@ stops the hero script from finding `make_promo_video.py`.
    signed in (`npx vercel login`); `npx vercel whoami` shows who is signed in.
 4. Commit the changes (including `site/`) to git.
 
-**Domain status (2026-12-07):** `cwgauto.co.za` and `www.cwgauto.co.za` are
-both attached to the Vercel project. To finish, the owner must add these two
-records in Cloudflare → cwgauto.co.za → DNS → Records:
+**Domain status (2026-12-07): DONE.** Both addresses are verified in Vercel
+and serve the site over HTTPS. The Cloudflare records in place are:
 
 | Type  | Name  | Target                                | Proxy status        |
 |-------|-------|---------------------------------------|---------------------|
 | CNAME | `@`   | `38ba0a00c5b0e93a.vercel-dns-017.com` | DNS only (grey cloud) |
 | CNAME | `www` | `38ba0a00c5b0e93a.vercel-dns-017.com` | DNS only (grey cloud) |
 
-Then run `npx vercel domains verify cwgauto.co.za` (and the same for `www.`).
+To check them, run `npx vercel domains verify cwgauto.co.za` (and the same for `www.`).
 Email is on **Zoho** (MX `mx.zoho.com`, `mx2.zoho.com`, `mx3.zoho.com`). Leave those
 records and any TXT records alone. Ignore Vercel's suggestion to switch
 nameservers to `ns1/ns2.vercel-dns.com`, because that would move all DNS away
@@ -200,7 +200,6 @@ Site: https://asandagwala-ydewp.wordpress.com (admin: `/wp-admin/`).
 - [ ] Put the page on WordPress.com (steps above). Someone must sign in to
       WordPress.com first. Check which plan the site is on (video + CSS need paid).
 - [ ] Style the theme header (see-through, logo left, menu right) and footer to match.
-- [ ] Add the two Cloudflare DNS records above, then verify (site goes live on cwgauto.co.za).
 - [ ] Engine-assembly animation (parts flying together, from the exploded-engine
       image the owner sent): waiting for the image to be saved as a file.
 - [ ] Link the real Google Business profile from the reviews section.
