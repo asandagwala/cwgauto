@@ -126,16 +126,37 @@
   /* Things a WordPress theme would normally provide (header, footer,
      block layout). Needed for the preview and the stand-alone site. */
   body { margin: 0; background: #0a0a0b; }
-  /* See-through header floating over the hero film, like bugatti.com.
-     On WordPress this is the theme's header (see wordpress/header.html). */
+  /* Header. Over the opening film it is see-through (like bugatti.com).
+     As soon as you scroll it becomes a solid dark bar (class "is-solid",
+     added by the small script at the bottom of the page), so it never
+     blends into the text and photos of the sections below. */
   .preview-header { display: flex; justify-content: space-between; align-items: center;
     padding: 22px 6vw; color: #f2efe8; position: fixed; top: 0; left: 0; right: 0; z-index: 10;
-    background: linear-gradient(rgba(10,10,11,.7), rgba(10,10,11,0)); }
+    background-color: transparent;
+    background-image: linear-gradient(rgba(10,10,11,.7), rgba(10,10,11,0));
+    border-bottom: 1px solid transparent;
+    transition: padding .4s ease, background-color .4s ease, border-color .4s ease, box-shadow .4s ease; }
+  .preview-header.is-solid { padding-top: 14px; padding-bottom: 14px;
+    background-image: none; background-color: rgba(10,10,11,.94);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-bottom-color: rgba(201,169,110,.35); box-shadow: 0 10px 30px rgba(0,0,0,.45); }
   .preview-header nav a { color: #f2efe8; margin-left: 28px; text-decoration: none; font-size: 12px;
-    letter-spacing: .2em; text-transform: uppercase; font-family: Inter, Arial, sans-serif; }
+    letter-spacing: .2em; text-transform: uppercase; font-family: Inter, Arial, sans-serif;
+    transition: color .3s ease; }
+  .preview-header nav a:hover { color: #c9a96e; }
   /* The official logo, cream version (made by tools/make_logo_versions.py). */
-  .preview-logo img { display: block; height: 38px; width: auto; }
-  @media (max-width: 700px) { .preview-header nav { display: none; } }
+  .preview-logo img { display: block; height: 38px; width: auto; transition: height .4s ease; }
+  .preview-header.is-solid .preview-logo img { height: 32px; }
+  /* On phones there is no room for the menu, so show a gold "Call" button instead. */
+  .header-call { display: none; }
+  @media (max-width: 700px) {
+    .preview-header nav { display: none; }
+    .header-call { display: inline-block; border: 1px solid #c9a96e; color: #c9a96e; text-decoration: none;
+      font: 500 11px/1 Inter, Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; padding: 10px 14px; }
+  }
+  /* Menu links jump to a section: stop the section top hiding under the header. */
+  html { scroll-padding-top: 72px; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   /* A cover's dark overlay and photo must stay full width. */
   .preview-constrained > :not(.wp-block-cover__background):not(.wp-block-cover__image-background):not(.wp-block-cover__video-background) { max-width: var(--content-size); margin-left: auto !important; margin-right: auto !important; }
   .preview-constrained > .wp-block-cover__inner-container,
@@ -166,6 +187,7 @@
 <header class="preview-header">
   <a class="preview-logo" href="#"><img src="logo/cwg-auto-logo-cream.png" alt="CWG Auto"></a>
   <nav><a href="#services">Services</a><a href="#fleet">Fleet</a><a href="#workshop">Workshop</a><a href="#team">Team</a><a href="#contact">Contact</a></nav>
+  <a class="header-call" href="tel:+27639724186">Call 24/7</a>
 </header>
 <main>
 <!-- wp:group {"className":"cwg-site","align":"full","style":{"color":{"background":"#111113","text":"#f2efe8"},"spacing":{"padding":{"top":"0","bottom":"0","left":"0","right":"0"},"blockGap":"0"}},"layout":{"type":"default"}} -->
@@ -637,5 +659,15 @@
   <span>&copy; 2026 CWG Auto (Pty) Ltd &middot; 8 Kinnear Street, Beaufort West</span>
   <span><a href="tel:+27639724186">063 972 4186</a> &middot; <a href="mailto:admin@cwgauto.co.za">admin@cwgauto.co.za</a></span>
 </footer>
+<script>
+  // Make the header solid once the visitor scrolls away from the very top.
+  // "toggle" adds the class when the test is true and removes it when false.
+  const header = document.querySelector(".preview-header");
+  function updateHeader() {
+    header.classList.toggle("is-solid", window.scrollY > 40);
+  }
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  updateHeader();
+</script>
 </body>
 </html>
