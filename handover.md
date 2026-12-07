@@ -4,6 +4,16 @@ Anyone (person or AI agent) should be able to continue from this file alone.
 
 ## What has been done (newest first)
 
+### 2026-12-07 (late night): header fix + automatic deploys
+- The header used to be a see-through shadow the whole way down, so it
+  blended into the photos and text below. Now it is see-through only over the
+  opening film. **Once you scroll it becomes a solid dark bar** with a thin gold
+  line (a small script adds the class `is-solid`). On phones, where the menu is
+  hidden, a gold **"Call 24/7"** button shows instead.
+- **GitHub → Vercel auto-deploy works:** pushing to `main` on
+  github.com/asandagwala/cwgauto publishes the site to cwgauto.co.za in about
+  20 seconds (tested 2026-12-07).
+
 ### 2026-12-07 (late night): SEO (being found on Google)
 - **One main address:** `www.cwgauto.co.za` and `cwgauto.vercel.app` now
   permanently redirect (308) to **https://cwgauto.co.za/** (rules in
@@ -153,10 +163,13 @@ stops the hero script from finding `make_promo_video.py`.
 ## Deploying (Vercel, current)
 
 1. Change the template or CSS, then run `python tools/build_page.py`.
+   **Always run the build before committing:** Vercel does not build anything.
+   It serves the `site/` folder exactly as it is in git.
 2. Check http://localhost:8790/site/index.html (server: `python -m http.server 8790`).
-3. Run `npx vercel deploy --prod --yes` from the project folder. You must be
-   signed in (`npx vercel login`); `npx vercel whoami` shows who is signed in.
-4. Commit the changes (including `site/`) to git.
+3. Commit (including `site/`) and `git push origin main`. Vercel publishes
+   automatically in about 20 seconds.
+   (Manual alternative: `npx vercel deploy --prod --yes`, signed in with
+   `npx vercel login`.)
 
 **Domain status (2026-12-07): DONE.** Both addresses are verified in Vercel
 and serve the site over HTTPS. The Cloudflare records in place are:
