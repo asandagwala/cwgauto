@@ -1,0 +1,399 @@
+<!--
+  CWG Auto homepage, written as WordPress "blocks".
+
+  HOW THIS FILE IS USED
+  - WordPress stores every page as HTML with special comments like
+    <!-- wp:heading -->. Those comments tell the WordPress editor which
+    "block" each piece is, so you can still click and edit it visually.
+  - {{img:some-file.jpg}} is a placeholder for a photo address.
+    tools/build_page.py swaps it for the real address:
+      * the WordPress Media Library address -> wordpress/homepage.html
+      * the local file in assets/images     -> preview/index.html
+  - Paste wordpress/homepage.html (NOT this file) into WordPress:
+    open the page > ⋮ menu (top right) > Code editor > paste > Save.
+
+  COLOURS (taken from the company profile: black asphalt + orange)
+    #0d0e10  near-black (hero overlay, contact section)
+    #16181b  charcoal (dark sections)
+    #1f2226  card grey
+    #f47a20  CWG orange (accents, buttons)
+    #f4f2ee  warm off-white (light sections)
+
+  Only standard WordPress blocks are used, with colours set on each
+  block. Why: custom CSS needs a paid WordPress.com plan, and standard
+  blocks keep the page editable by anyone in the visual editor.
+  This comment is removed by the build script.
+-->
+
+<!-- ============ 1. HERO: big photo with the main promise ============ -->
+<!-- wp:cover {"url":"{{img:cwg-roadside-assistance-at-dusk.jpg}}","dimRatio":70,"customOverlayColor":"#0d0e10","isUserOverlayColor":true,"minHeight":86,"minHeightUnit":"vh","contentPosition":"center left","align":"full","style":{"spacing":{"padding":{"top":"96px","bottom":"96px","left":"24px","right":"24px"}}},"layout":{"type":"constrained","contentSize":"1140px"}} -->
+<div class="wp-block-cover alignfull has-custom-content-position is-position-center-left" style="padding-top:96px;padding-right:24px;padding-bottom:96px;padding-left:24px;min-height:86vh"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-70 has-background-dim" style="background-color:#0d0e10"></span><img class="wp-block-cover__image-background" alt="CWG Auto response bakkie with a heavy truck and escort vehicle at dusk" src="{{img:cwg-roadside-assistance-at-dusk.jpg}}" data-object-fit="cover"/><div class="wp-block-cover__inner-container"><!-- wp:paragraph {"style":{"color":{"text":"#f47a20"},"typography":{"fontSize":"14px","fontWeight":"700","letterSpacing":"3px","textTransform":"uppercase"}}} -->
+<p class="has-text-color" style="color:#f47a20;font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase">Beaufort West · On the N1 · 24/7</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"style":{"color":{"text":"#ffffff"},"typography":{"fontSize":"clamp(2.4rem, 6vw, 4.5rem)","fontWeight":"800","lineHeight":"1.05"}}} -->
+<h1 class="wp-block-heading has-text-color" style="color:#ffffff;font-size:clamp(2.4rem, 6vw, 4.5rem);font-weight:800;line-height:1.05">Minimise downtime.<br>Maximise performance.</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#d6d8dc"},"typography":{"fontSize":"20px","lineHeight":"1.6"}}} -->
+<p class="has-text-color" style="color:#d6d8dc;font-size:20px;line-height:1.6">Fast, reliable servicing, diagnostics and 24/7 roadside assistance for trucks, fleets, bakkies and travellers on one of South Africa's busiest routes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"32px"}}}} -->
+<div class="wp-block-buttons" style="margin-top:32px"><!-- wp:button {"style":{"color":{"background":"#f47a20","text":"#0d0e10"},"border":{"radius":"4px"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" href="tel:+27639724186" style="border-radius:4px;color:#0d0e10;background-color:#f47a20"><strong>24/7 Call: 063 972 4186</strong></a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"style":{"color":{"background":"#ffffff","text":"#0d0e10"},"border":{"radius":"4px"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" href="#services" style="border-radius:4px;color:#0d0e10;background-color:#ffffff"><strong>Our services</strong></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div></div>
+<!-- /wp:cover -->
+
+<!-- ============ 2. TRUST STRIP: four quick facts ============ -->
+<!-- wp:group {"align":"full","style":{"color":{"background":"#f47a20","text":"#0d0e10"},"spacing":{"padding":{"top":"28px","bottom":"28px","left":"24px","right":"24px"}}},"layout":{"type":"constrained","contentSize":"1140px"}} -->
+<div class="wp-block-group alignfull has-text-color has-background" style="color:#0d0e10;background-color:#f47a20;padding-top:28px;padding-right:24px;padding-bottom:28px;padding-left:24px"><!-- wp:group {"layout":{"type":"grid","minimumColumnWidth":"220px"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"style":{"typography":{"fontSize":"17px","lineHeight":"1.4"}}} -->
+<p style="font-size:17px;line-height:1.4"><strong>★★★★★ Google rating</strong><br>Praised for honest, reliable work</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"17px","lineHeight":"1.4"}}} -->
+<p style="font-size:17px;line-height:1.4"><strong>24/7 breakdown response</strong><br>Dedicated emergency vehicle</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"17px","lineHeight":"1.4"}}} -->
+<p style="font-size:17px;line-height:1.4"><strong>Light &amp; heavy vehicles</strong><br>Cars, bakkies, buses and trucks</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"17px","lineHeight":"1.4"}}} -->
+<p style="font-size:17px;line-height:1.4"><strong>B-BBEE Level 1</strong><br>100% black youth owned</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- ============ 3. ABOUT US ============ -->
+<!-- wp:group {"anchor":"about","align":"full","style":{"color":{"background":"#f4f2ee","text":"#1d1f22"},"spacing":{"padding":{"top":"96px","bottom":"96px","left":"24px","right":"24px"}}},"layout":{"type":"constrained","contentSize":"1140px"}} -->
+<div id="about" class="wp-block-group alignfull has-text-color has-background" style="color:#1d1f22;background-color:#f4f2ee;padding-top:96px;padding-right:24px;padding-bottom:96px;padding-left:24px"><!-- wp:columns {"verticalAlignment":"center"} -->
+<div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"52%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%"><!-- wp:paragraph {"style":{"color":{"text":"#d4600c"},"typography":{"fontSize":"14px","fontWeight":"700","letterSpacing":"3px","textTransform":"uppercase"}}} -->
+<p class="has-text-color" style="color:#d4600c;font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase">About CWG Auto</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"style":{"typography":{"fontSize":"clamp(2rem, 4vw, 3rem)","fontWeight":"800","lineHeight":"1.1"}}} -->
+<h2 class="wp-block-heading" style="font-size:clamp(2rem, 4vw, 3rem);font-weight:800;line-height:1.1">Your workshop in the heart of the Karoo</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"18px","lineHeight":"1.7"}}} -->
+<p style="font-size:18px;line-height:1.7">CWG Auto (Pty) Ltd is a professional automotive service and repair company in Beaufort West, right on the N1. When a truck, bus or family car needs help halfway between Cape Town and Johannesburg, we are the team that gets it moving again.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"18px","lineHeight":"1.7"}}} -->
+<p style="font-size:18px;line-height:1.7">We work with logistics and transport companies, fleet operators, local businesses, and travellers and long-distance drivers.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"48%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:48%"><!-- wp:image {"aspectRatio":"4/5","scale":"cover","sizeSlug":"large","style":{"border":{"radius":"6px"}}} -->
+<figure class="wp-block-image size-large has-custom-border"><img src="{{img:cwg-team-smiling.jpg}}" alt="The CWG Auto team in their workshop in Beaufort West" style="border-radius:6px;aspect-ratio:4/5;object-fit:cover"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- ============ 4. SERVICES: three cards ============ -->
+<!-- wp:group {"anchor":"services","align":"full","style":{"color":{"background":"#16181b","text":"#ffffff"},"spacing":{"padding":{"top":"96px","bottom":"96px","left":"24px","right":"24px"}}},"layout":{"type":"constrained","contentSize":"1140px"}} -->
+<div id="services" class="wp-block-group alignfull has-text-color has-background" style="color:#ffffff;background-color:#16181b;padding-top:96px;padding-right:24px;padding-bottom:96px;padding-left:24px"><!-- wp:paragraph {"style":{"color":{"text":"#f47a20"},"typography":{"fontSize":"14px","fontWeight":"700","letterSpacing":"3px","textTransform":"uppercase"}}} -->
+<p class="has-text-color" style="color:#f47a20;font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase">Our services</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"style":{"color":{"text":"#ffffff"},"typography":{"fontSize":"clamp(2rem, 4vw, 3rem)","fontWeight":"800","lineHeight":"1.1"}}} -->
+<h2 class="wp-block-heading has-text-color" style="color:#ffffff;font-size:clamp(2rem, 4vw, 3rem);font-weight:800;line-height:1.1">From a routine service to a 2am breakdown</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"style":{"spacing":{"margin":{"top":"48px"},"blockGap":"28px"}},"layout":{"type":"grid","minimumColumnWidth":"300px"}} -->
+<div class="wp-block-group" style="margin-top:48px"><!-- wp:group {"style":{"color":{"background":"#1f2226"},"spacing":{"padding":{"top":"0","bottom":"32px","left":"0","right":"0"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group has-background" style="background-color:#1f2226;padding-top:0;padding-right:0;padding-bottom:32px;padding-left:0"><!-- wp:image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="{{img:engine-overhaul.jpg}}" alt="Diesel engine stripped for an overhaul in the CWG Auto workshop" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"left":"28px","right":"28px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group" style="padding-right:28px;padding-left:28px"><!-- wp:heading {"level":3,"style":{"color":{"text":"#ffffff"},"typography":{"fontSize":"24px","fontWeight":"700"}}} -->
+<h3 class="wp-block-heading has-text-color" style="color:#ffffff;font-size:24px;font-weight:700">Repair &amp; maintenance</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list {"style":{"color":{"text":"#b8bcc3"},"typography":{"lineHeight":"1.9"}}} -->
+<ul style="color:#b8bcc3;line-height:1.9" class="wp-block-list has-text-color"><!-- wp:list-item -->
+<li>Engine repairs and overhauls</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Routine servicing (minor and major)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Brake, clutch and suspension repairs</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Electrical fault-finding and repairs</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"color":{"background":"#1f2226"},"spacing":{"padding":{"top":"0","bottom":"32px","left":"0","right":"0"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group has-background" style="background-color:#1f2226;padding-top:0;padding-right:0;padding-bottom:32px;padding-left:0"><!-- wp:image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="{{img:electrical-wiring-repair.jpg}}" alt="Technician repairing a burnt wiring loom" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"left":"28px","right":"28px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group" style="padding-right:28px;padding-left:28px"><!-- wp:heading {"level":3,"style":{"color":{"text":"#ffffff"},"typography":{"fontSize":"24px","fontWeight":"700"}}} -->
+<h3 class="wp-block-heading has-text-color" style="color:#ffffff;font-size:24px;font-weight:700">Diagnostics &amp; fleet support</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list {"style":{"color":{"text":"#b8bcc3"},"typography":{"lineHeight":"1.9"}}} -->
+<ul style="color:#b8bcc3;line-height:1.9" class="wp-block-list has-text-color"><!-- wp:list-item -->
+<li>Advanced mechanical and electrical diagnostic testing</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Fleet maintenance contracts</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Several vehicles serviced per day</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"color":{"background":"#1f2226"},"spacing":{"padding":{"top":"0","bottom":"32px","left":"0","right":"0"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group has-background" style="background-color:#1f2226;padding-top:0;padding-right:0;padding-bottom:32px;padding-left:0"><!-- wp:image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="{{img:cwg-callout-truck-breakdown.jpg}}" alt="CWG Auto response bakkie attending a truck breakdown" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"left":"28px","right":"28px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group" style="padding-right:28px;padding-left:28px"><!-- wp:heading {"level":3,"style":{"color":{"text":"#ffffff"},"typography":{"fontSize":"24px","fontWeight":"700"}}} -->
+<h3 class="wp-block-heading has-text-color" style="color:#ffffff;font-size:24px;font-weight:700">24/7 roadside &amp; breakdown</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list {"style":{"color":{"text":"#b8bcc3"},"typography":{"lineHeight":"1.9"}}} -->
+<ul style="color:#b8bcc3;line-height:1.9" class="wp-block-list has-text-color"><!-- wp:list-item -->
+<li>Emergency call-outs, day and night</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Dedicated emergency response vehicle</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>On-site repairs to get you back on the N1</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- ============ 5. FACILITIES & CAPACITY ============ -->
+<!-- wp:group {"align":"full","style":{"color":{"background":"#f4f2ee","text":"#1d1f22"},"spacing":{"padding":{"top":"96px","bottom":"96px","left":"24px","right":"24px"}}},"layout":{"type":"constrained","contentSize":"1140px"}} -->
+<div class="wp-block-group alignfull has-text-color has-background" style="color:#1d1f22;background-color:#f4f2ee;padding-top:96px;padding-right:24px;padding-bottom:96px;padding-left:24px"><!-- wp:columns {"verticalAlignment":"center"} -->
+<div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"48%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:48%"><!-- wp:image {"aspectRatio":"4/5","scale":"cover","sizeSlug":"large","style":{"border":{"radius":"6px"}}} -->
+<figure class="wp-block-image size-large has-custom-border"><img src="{{img:truck-61-at-workshop.jpg}}" alt="Heavy-haul Volvo truck at the CWG Auto workshop" style="border-radius:6px;aspect-ratio:4/5;object-fit:cover"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"52%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%"><!-- wp:paragraph {"style":{"color":{"text":"#d4600c"},"typography":{"fontSize":"14px","fontWeight":"700","letterSpacing":"3px","textTransform":"uppercase"}}} -->
+<p class="has-text-color" style="color:#d4600c;font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase">Facilities &amp; equipment</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"style":{"typography":{"fontSize":"clamp(2rem, 4vw, 3rem)","fontWeight":"800","lineHeight":"1.1"}}} -->
+<h2 class="wp-block-heading" style="font-size:clamp(2rem, 4vw, 3rem);font-weight:800;line-height:1.1">Built for heavy vehicles and busy fleets</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"18px","lineHeight":"1.7"}}} -->
+<p style="font-size:18px;line-height:1.7">Our workshop is fully equipped for high-demand work, so we can look after several vehicles at once without cutting corners. The ideal partner for logistics companies and transport operators moving through the Karoo.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"style":{"typography":{"fontSize":"17px","lineHeight":"1.9"}}} -->
+<ul style="font-size:17px;line-height:1.9" class="wp-block-list"><!-- wp:list-item -->
+<li>Multiple service bays and vehicle lifts</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Advanced diagnostic systems</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Mechanical and electrical repair equipment</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Welding and bodywork tools</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Light and heavy vehicle maintenance</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- ============ 6. RECENT WORK: photo grid ============ -->
+<!-- wp:group {"anchor":"work","align":"full","style":{"color":{"background":"#0d0e10","text":"#ffffff"},"spacing":{"padding":{"top":"96px","bottom":"96px","left":"24px","right":"24px"}}},"layout":{"type":"constrained","contentSize":"1140px"}} -->
+<div id="work" class="wp-block-group alignfull has-text-color has-background" style="color:#ffffff;background-color:#0d0e10;padding-top:96px;padding-right:24px;padding-bottom:96px;padding-left:24px"><!-- wp:paragraph {"style":{"color":{"text":"#f47a20"},"typography":{"fontSize":"14px","fontWeight":"700","letterSpacing":"3px","textTransform":"uppercase"}}} -->
+<p class="has-text-color" style="color:#f47a20;font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase">On the job</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"style":{"color":{"text":"#ffffff"},"typography":{"fontSize":"clamp(2rem, 4vw, 3rem)","fontWeight":"800","lineHeight":"1.1"}}} -->
+<h2 class="wp-block-heading has-text-color" style="color:#ffffff;font-size:clamp(2rem, 4vw, 3rem);font-weight:800;line-height:1.1">Real work, real vehicles</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"style":{"spacing":{"margin":{"top":"40px"},"blockGap":"16px"}},"layout":{"type":"grid","minimumColumnWidth":"260px"}} -->
+<div class="wp-block-group" style="margin-top:40px"><!-- wp:image {"aspectRatio":"1","scale":"cover","sizeSlug":"large","style":{"border":{"radius":"4px"}}} -->
+<figure class="wp-block-image size-large has-custom-border"><img src="{{img:truck-61-roadside-repair.jpg}}" alt="Technicians working on a heavy-haul truck at the roadside" style="border-radius:4px;aspect-ratio:1;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"aspectRatio":"1","scale":"cover","sizeSlug":"large","style":{"border":{"radius":"4px"}}} -->
+<figure class="wp-block-image size-large has-custom-border"><img src="{{img:truck-engine-repair-under-cab.jpg}}" alt="Technician repairing a truck engine under the tilted cab" style="border-radius:4px;aspect-ratio:1;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"aspectRatio":"1","scale":"cover","sizeSlug":"large","style":{"border":{"radius":"4px"}}} -->
+<figure class="wp-block-image size-large has-custom-border"><img src="{{img:gearbox-overhaul.jpg}}" alt="Automatic gearbox opened up for an overhaul" style="border-radius:4px;aspect-ratio:1;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"aspectRatio":"1","scale":"cover","sizeSlug":"large","style":{"border":{"radius":"4px"}}} -->
+<figure class="wp-block-image size-large has-custom-border"><img src="{{img:overland-truck-service.jpg}}" alt="Overland safari truck in for a service" style="border-radius:4px;aspect-ratio:1;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"aspectRatio":"1","scale":"cover","sizeSlug":"large","style":{"border":{"radius":"4px"}}} -->
+<figure class="wp-block-image size-large has-custom-border"><img src="{{img:engine-damage-diagnosis.jpg}}" alt="Corroded cylinder found during an engine damage diagnosis" style="border-radius:4px;aspect-ratio:1;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"aspectRatio":"1","scale":"cover","sizeSlug":"large","style":{"border":{"radius":"4px"}}} -->
+<figure class="wp-block-image size-large has-custom-border"><img src="{{img:toyota-hilux-service.jpg}}" alt="Toyota Hilux bakkie being serviced by two CWG technicians" style="border-radius:4px;aspect-ratio:1;object-fit:cover"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- ============ 7. TEAM & EMPOWERMENT ============ -->
+<!-- wp:group {"anchor":"team","align":"full","style":{"color":{"background":"#16181b","text":"#ffffff"},"spacing":{"padding":{"top":"96px","bottom":"96px","left":"24px","right":"24px"}}},"layout":{"type":"constrained","contentSize":"1140px"}} -->
+<div id="team" class="wp-block-group alignfull has-text-color has-background" style="color:#ffffff;background-color:#16181b;padding-top:96px;padding-right:24px;padding-bottom:96px;padding-left:24px"><!-- wp:columns {"verticalAlignment":"center"} -->
+<div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"52%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%"><!-- wp:paragraph {"style":{"color":{"text":"#f47a20"},"typography":{"fontSize":"14px","fontWeight":"700","letterSpacing":"3px","textTransform":"uppercase"}}} -->
+<p class="has-text-color" style="color:#f47a20;font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase">Our team &amp; community</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"style":{"color":{"text":"#ffffff"},"typography":{"fontSize":"clamp(2rem, 4vw, 3rem)","fontWeight":"800","lineHeight":"1.1"}}} -->
+<h2 class="wp-block-heading has-text-color" style="color:#ffffff;font-size:clamp(2rem, 4vw, 3rem);font-weight:800;line-height:1.1">Local people, local skills</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#b8bcc3"},"typography":{"fontSize":"18px","lineHeight":"1.7"}}} -->
+<p class="has-text-color" style="color:#b8bcc3;font-size:18px;line-height:1.7">CWG Auto is 100% black youth owned. Our full-time staff all come from the Beaufort West community, and we source services and materials locally wherever we can.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#b8bcc3"},"typography":{"fontSize":"18px","lineHeight":"1.7"}}} -->
+<p class="has-text-color" style="color:#b8bcc3;font-size:18px;line-height:1.7">Next, we are building youth training and apprenticeship programmes to grow the automotive experts of tomorrow.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#ffffff"},"typography":{"fontSize":"16px"}}} -->
+<p class="has-text-color" style="color:#ffffff;font-size:16px"><strong>Director:</strong> Charlton Gouws</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"48%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:48%"><!-- wp:image {"aspectRatio":"4/5","scale":"cover","sizeSlug":"large","style":{"border":{"radius":"6px"}}} -->
+<figure class="wp-block-image size-large has-custom-border"><img src="{{img:cwg-team.jpg}}" alt="Five CWG Auto technicians in navy uniforms" style="border-radius:6px;aspect-ratio:4/5;object-fit:cover"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- ============ 8. GOOGLE REVIEWS ============ -->
+<!-- wp:group {"anchor":"reviews","align":"full","style":{"color":{"background":"#f4f2ee","text":"#1d1f22"},"spacing":{"padding":{"top":"96px","bottom":"96px","left":"24px","right":"24px"}}},"layout":{"type":"constrained","contentSize":"1140px"}} -->
+<div id="reviews" class="wp-block-group alignfull has-text-color has-background" style="color:#1d1f22;background-color:#f4f2ee;padding-top:96px;padding-right:24px;padding-bottom:96px;padding-left:24px"><!-- wp:paragraph {"style":{"color":{"text":"#d4600c"},"typography":{"fontSize":"14px","fontWeight":"700","letterSpacing":"3px","textTransform":"uppercase"}}} -->
+<p class="has-text-color" style="color:#d4600c;font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase">★★★★★ on Google</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"style":{"typography":{"fontSize":"clamp(2rem, 4vw, 3rem)","fontWeight":"800","lineHeight":"1.1"}}} -->
+<h2 class="wp-block-heading" style="font-size:clamp(2rem, 4vw, 3rem);font-weight:800;line-height:1.1">What our customers say</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"style":{"spacing":{"margin":{"top":"40px"},"blockGap":"24px"}},"layout":{"type":"grid","minimumColumnWidth":"280px"}} -->
+<div class="wp-block-group" style="margin-top:40px"><!-- wp:group {"style":{"color":{"background":"#ffffff"},"spacing":{"padding":{"top":"32px","bottom":"32px","left":"32px","right":"32px"}},"border":{"left":{"color":"#f47a20","width":"4px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group has-background" style="border-left-color:#f47a20;border-left-width:4px;background-color:#ffffff;padding-top:32px;padding-right:32px;padding-bottom:32px;padding-left:32px"><!-- wp:paragraph {"style":{"typography":{"fontSize":"19px","lineHeight":"1.6"}}} -->
+<p style="font-size:19px;line-height:1.6">“Excellent service and friendly staff – highly recommend them for any car repairs.”</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#6b6e73"},"typography":{"fontSize":"14px"}}} -->
+<p class="has-text-color" style="color:#6b6e73;font-size:14px">Google review</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"color":{"background":"#ffffff"},"spacing":{"padding":{"top":"32px","bottom":"32px","left":"32px","right":"32px"}},"border":{"left":{"color":"#f47a20","width":"4px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group has-background" style="border-left-color:#f47a20;border-left-width:4px;background-color:#ffffff;padding-top:32px;padding-right:32px;padding-bottom:32px;padding-left:32px"><!-- wp:paragraph {"style":{"typography":{"fontSize":"19px","lineHeight":"1.6"}}} -->
+<p style="font-size:19px;line-height:1.6">“Professional, honest, and reliable. They helped me quickly when I had car trouble passing through Beaufort West.”</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#6b6e73"},"typography":{"fontSize":"14px"}}} -->
+<p class="has-text-color" style="color:#6b6e73;font-size:14px">Google review</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"color":{"background":"#ffffff"},"spacing":{"padding":{"top":"32px","bottom":"32px","left":"32px","right":"32px"}},"border":{"left":{"color":"#f47a20","width":"4px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group has-background" style="border-left-color:#f47a20;border-left-width:4px;background-color:#ffffff;padding-top:32px;padding-right:32px;padding-bottom:32px;padding-left:32px"><!-- wp:paragraph {"style":{"typography":{"fontSize":"19px","lineHeight":"1.6"}}} -->
+<p style="font-size:19px;line-height:1.6">“Great car repair services in Beaufort West. They really go the extra mile.”</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#6b6e73"},"typography":{"fontSize":"14px"}}} -->
+<p class="has-text-color" style="color:#6b6e73;font-size:14px">Google review</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- ============ 9. CONTACT ============ -->
+<!-- wp:cover {"url":"{{img:truck-63-abnormal-load.jpg}}","dimRatio":85,"customOverlayColor":"#0d0e10","isUserOverlayColor":true,"align":"full","anchor":"contact","style":{"spacing":{"padding":{"top":"96px","bottom":"96px","left":"24px","right":"24px"}}},"layout":{"type":"constrained","contentSize":"1140px"}} -->
+<div id="contact" class="wp-block-cover alignfull" style="padding-top:96px;padding-right:24px;padding-bottom:96px;padding-left:24px"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-80 has-background-dim" style="background-color:#0d0e10"></span><img class="wp-block-cover__image-background" alt="" src="{{img:truck-63-abnormal-load.jpg}}" data-object-fit="cover"/><div class="wp-block-cover__inner-container"><!-- wp:columns -->
+<div class="wp-block-columns"><!-- wp:column {"width":"55%"} -->
+<div class="wp-block-column" style="flex-basis:55%"><!-- wp:paragraph {"style":{"color":{"text":"#f47a20"},"typography":{"fontSize":"14px","fontWeight":"700","letterSpacing":"3px","textTransform":"uppercase"}}} -->
+<p class="has-text-color" style="color:#f47a20;font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase">Broken down? Need a service?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"style":{"color":{"text":"#ffffff"},"typography":{"fontSize":"clamp(2rem, 5vw, 3.5rem)","fontWeight":"800","lineHeight":"1.05"}}} -->
+<h2 class="wp-block-heading has-text-color" style="color:#ffffff;font-size:clamp(2rem, 5vw, 3.5rem);font-weight:800;line-height:1.05">Call us any time, day or night.</h2>
+<!-- /wp:heading -->
+
+<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"32px"}}}} -->
+<div class="wp-block-buttons" style="margin-top:32px"><!-- wp:button {"style":{"color":{"background":"#f47a20","text":"#0d0e10"},"border":{"radius":"4px"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" href="tel:+27639724186" style="border-radius:4px;color:#0d0e10;background-color:#f47a20"><strong>Call 063 972 4186</strong></a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"style":{"color":{"background":"#ffffff","text":"#0d0e10"},"border":{"radius":"4px"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" href="https://wa.me/27639724186" style="border-radius:4px;color:#0d0e10;background-color:#ffffff"><strong>WhatsApp us</strong></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"45%"} -->
+<div class="wp-block-column" style="flex-basis:45%"><!-- wp:paragraph {"style":{"color":{"text":"#d6d8dc"},"typography":{"fontSize":"17px","lineHeight":"1.8"}}} -->
+<p class="has-text-color" style="color:#d6d8dc;font-size:17px;line-height:1.8"><strong>Workshop</strong><br>8 Kinnear Street, Beaufort West, Western Cape</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#d6d8dc"},"typography":{"fontSize":"17px","lineHeight":"1.8"}}} -->
+<p class="has-text-color" style="color:#d6d8dc;font-size:17px;line-height:1.8"><strong>Email</strong><br><a href="mailto:admin@cwgauto.co.za">admin@cwgauto.co.za</a> (admin)<br><a href="mailto:charlton@cwgauto.co.za">charlton@cwgauto.co.za</a> (finance)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#d6d8dc"},"typography":{"fontSize":"17px","lineHeight":"1.8"}}} -->
+<p class="has-text-color" style="color:#d6d8dc;font-size:17px;line-height:1.8"><strong>Phone</strong><br>063 972 4186 · 071 747 2814</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"text":"#8d9198"},"typography":{"fontSize":"14px","lineHeight":"1.8"}}} -->
+<p class="has-text-color" style="color:#8d9198;font-size:14px;line-height:1.8">CWG Auto (Pty) Ltd · Reg. 2022/639277/07<br>CSD supplier MAAA1584388 · B-BBEE Level 1 Contributor</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div></div>
+<!-- /wp:cover -->

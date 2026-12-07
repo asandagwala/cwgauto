@@ -1,0 +1,162 @@
+"""
+Build the CWG Auto homepage from wordpress/homepage.template.html.
+
+It makes two files:
+  1. wordpress/homepage.html  -> paste this into the WordPress Code editor.
+     Photo placeholders become WordPress Media Library addresses.
+  2. preview/index.html       -> open in a browser to see roughly how the
+     page will look, using the local photos in assets/images.
+
+How to run:
+    python tools/build_page.py
+
+Why a template + build step instead of editing homepage.html directly?
+The photo addresses are different on your computer and on WordPress.
+Keeping one template means the text and layout only live in one place.
+"""
+
+import json
+import re
+from pathlib import Path
+
+PROJECT = Path(__file__).resolve().parent.parent
+TEMPLATE = PROJECT / "wordpress" / "homepage.template.html"
+WORDPRESS_OUT = PROJECT / "wordpress" / "homepage.html"
+PREVIEW_OUT = PROJECT / "preview" / "index.html"
+
+# Where WordPress.com keeps uploaded photos. Photos uploaded in
+# December 2026 land in .../uploads/2026/12/. If you upload them in
+# another month, check one photo's address in the Media Library and
+# change this line to match.
+MEDIA_BASE_URL = "https://asandagwala-ydewp.wordpress.com/wp-content/uploads/2026/12/"
+
+# Matches placeholders such as {{img:cwg-team.jpg}} and remembers the file name.
+IMAGE_PLACEHOLDER = re.compile(r"\{\{img:([^}]+)\}\}")
+
+
+def remove_template_notes(html):
+    """Drop the big explanation comment at the top of the template.
+    It's for people reading the file, not for WordPress."""
+    # The note itself mentions "<!-- wp:heading -->", so we can't simply
+    # cut at the first "-->". Instead we start at the first section label.
+    first_section = html.index("<!-- ====")
+    return html[first_section:].strip() + "\n"
+
+
+def remove_section_labels(html):
+    """Drop our '<!-- ==== 1. HERO ==== -->' labels.
+    They are helpful in the template but WordPress doesn't need them."""
+    return re.sub(r"<!-- =+ .*? =+ -->\n", "", html)
+
+
+def build_wordpress_version(html):
+    return IMAGE_PLACEHOLDER.sub(lambda match: MEDIA_BASE_URL + match.group(1), html)
+
+
+def add_preview_layout_classes(html):
+    """In real WordPress, the server adds layout classes (grid, centred
+    content width) when it shows the page. A plain HTML file doesn't get
+    that, so we add simple versions here - for the preview only."""
+
+    # Find each block comment with its settings, and the HTML tag after it.
+    block_then_tag = re.compile(r'<!-- wp:(group|cover) (\{.*?\}) -->\n<div ([^>]*?)class="([^"]*)"')
+
+    def add_classes(match):
+        block_name, settings_text, before_class, classes = match.groups()
+        settings = json.loads(settings_text)
+        layout = settings.get("layout", {})
+        extra_style = ""
+        if layout.get("type") == "grid":
+            classes += " preview-grid"
+            min_width = layout.get("minimumColumnWidth", "250px")
+            extra_style = f"--min-col:{min_width};"
+        elif layout.get("type") == "constrained":
+            classes += " preview-constrained"
+            extra_style = f"--content-size:{layout.get('contentSize', '1140px')};"
+        gap = settings.get("style", {}).get("spacing", {}).get("blockGap")
+        if gap:
+            extra_style += f"--gap:{gap};"
+        tag = f'<!-- wp:{block_name} {settings_text} -->\n<div {before_class}class="{classes}"'
+        if extra_style:
+            tag += f' data-preview-style="{extra_style}"'
+        return tag
+
+    html = block_then_tag.sub(add_classes, html)
+    # Merge our extra CSS variables into the element's style attribute.
+    html = re.sub(r'data-preview-style="([^"]*)" style="', r'style="\1', html)
+    html = re.sub(r'data-preview-style="([^"]*)"', r'style="\1"', html)
+    return html
+
+
+PREVIEW_PAGE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CWG Auto - homepage preview</title>
+<!-- WordPress's own block styles, so the preview matches the real site closely. -->
+<link rel="stylesheet" href="https://unpkg.com/@wordpress/block-library@9/build-style/common.css">
+<link rel="stylesheet" href="https://unpkg.com/@wordpress/block-library@9/build-style/style.css">
+<style>
+  /* Stand-ins for things the WordPress theme normally provides. Preview only. */
+  body { margin: 0; font-family: "Inter", "Segoe UI", Arial, sans-serif; color: #1d1f22; }
+  .preview-header { display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 24px; background: #0d0e10; color: #fff; position: sticky; top: 0; z-index: 10; }
+  .preview-header nav a { color: #d6d8dc; margin-left: 22px; text-decoration: none; font-size: 15px; }
+  .preview-logo { font-weight: 800; letter-spacing: 4px; font-size: 22px; }
+  .preview-logo small { display: block; font-size: 9px; letter-spacing: 6px; color: #b8bcc3; text-align: center; }
+  .preview-constrained > * { max-width: var(--content-size); margin-left: auto !important; margin-right: auto !important; }
+  .preview-constrained > .wp-block-cover__inner-container,
+  .wp-block-cover.preview-constrained .wp-block-cover__inner-container > * { max-width: var(--content-size); margin-left: auto; margin-right: auto; }
+  .wp-block-cover.preview-constrained .wp-block-cover__inner-container { width: 100%; }
+  .preview-grid { display: grid; gap: var(--gap, 24px);
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--min-col), 100%), 1fr)); }
+  .wp-block-group > * + *, .wp-block-column > * + * { margin-top: 1.1rem; }
+  .preview-grid > * + * { margin-top: 0; }
+  .wp-block-image { margin: 0; }
+  .wp-block-image img { width: 100%; display: block; }
+  .wp-element-button { padding: 14px 26px; text-decoration: none; display: inline-block; }
+  .wp-block-columns { gap: 56px; }
+  a { color: #f47a20; }
+  h1, h2, h3 { margin: 0; }
+</style>
+</head>
+<body>
+<header class="preview-header">
+  <div class="preview-logo">CWG<small>AUTO</small></div>
+  <nav><a href="#about">About</a><a href="#services">Services</a><a href="#work">Our work</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+CONTENT
+</main>
+</body>
+</html>
+"""
+
+
+def build_preview_version(html):
+    html = IMAGE_PLACEHOLDER.sub(lambda match: "../assets/images/" + match.group(1), html)
+    html = add_preview_layout_classes(html)
+    return PREVIEW_PAGE.replace("CONTENT", html)
+
+
+def main():
+    template = TEMPLATE.read_text(encoding="utf-8")
+    clean = remove_section_labels(remove_template_notes(template))
+
+    WORDPRESS_OUT.write_text(build_wordpress_version(clean), encoding="utf-8")
+
+    PREVIEW_OUT.parent.mkdir(exist_ok=True)
+    PREVIEW_OUT.write_text(build_preview_version(clean), encoding="utf-8")
+
+    # Warn about any photo the page uses that isn't in assets/images.
+    for name in sorted(set(IMAGE_PLACEHOLDER.findall(clean))):
+        if not (PROJECT / "assets" / "images" / name).exists():
+            print("WARNING: missing photo:", name)
+
+    print("Wrote", WORDPRESS_OUT.relative_to(PROJECT))
+    print("Wrote", PREVIEW_OUT.relative_to(PROJECT))
+
+
+if __name__ == "__main__":
+    main()
