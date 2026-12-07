@@ -4,6 +4,16 @@ Anyone (person or AI agent) should be able to continue from this file alone.
 
 ## What has been done (newest first)
 
+### 2026-12-07 (late night): Google reviews link
+- The reviews section has a **"Read all reviews on Google"** button. It opens
+  in a new tab and goes to a Google Maps search for "CWG Auto 8 Kinnear
+  Street Beaufort West", which shows the business profile and its reviews.
+- A web search couldn't find the exact profile link. When the owner sends it
+  (Google Maps → the CWG Auto profile → *Share* → *Copy link*), replace the
+  `href` of that button in `wordpress/homepage.template.html`. Also add it as
+  `"sameAs": ["<link>"]` to `BUSINESS` in `tools/build_page.py` so Google
+  connects the website to the profile.
+
 ### 2026-12-07 (late night): phone menu
 - On phones (screens up to 700px wide) the header shows a menu button (three
   lines). Tapping it opens a full-screen dark panel with the five section links
@@ -238,8 +248,8 @@ Site: https://asandagwala-ydewp.wordpress.com (admin: `/wp-admin/`).
       DNS, without touching the Zoho email records), then submit
       `https://cwgauto.co.za/sitemap.xml`.
 - [ ] **Google Business Profile:** set its website to https://cwgauto.co.za. This
-      matters most for "mechanic near me" searches. Then link the profile from
-      the reviews section.
+      matters most for "mechanic near me" searches. Swap in the exact profile
+      link (see the reviews-link entry above).
 - [ ] Confirm workshop opening hours, then add `openingHours` to `BUSINESS` in
       `tools/build_page.py`.
 - [ ] Optional: a true vector logo file, for print and signage (the current SVG
@@ -251,7 +261,6 @@ Site: https://asandagwala-ydewp.wordpress.com (admin: `/wp-admin/`).
 - [ ] Style the theme header (see-through, logo left, menu right) and footer to match.
 - [ ] Engine-assembly animation (parts flying together, from the exploded-engine
       image the owner sent): waiting for the image to be saved as a file.
-- [ ] Link the real Google Business profile from the reviews section.
 - [ ] Check the WhatsApp button: it assumes 063 972 4186 is on WhatsApp.
 - [ ] Check the page on a real phone after it is live.
 
