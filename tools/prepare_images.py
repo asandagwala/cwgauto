@@ -31,22 +31,22 @@ JPEG_QUALITY = 82
 
 # Original file name  ->  new descriptive file name.
 # Descriptive names help Google understand the pictures (good for SEO).
+# Left out on purpose because they are near-copies of photos we keep:
+#   6.jpg  (truck 63 again, same as 3.jpg)
+#   13.jpg and 15.jpg (the team photo again, same as 9.jpg)
 NEW_NAMES = {
     "1.jpg": "cwg-roadside-assistance-at-dusk.jpg",
     "2.jpg": "truck-61-roadside-repair.jpg",
     "3.jpg": "truck-63-abnormal-load.jpg",
     "4.jpg": "electrical-wiring-repair.jpg",
     "5.jpg": "truck-engine-repair-under-cab.jpg",
-    "6.jpg": "truck-63-front.jpg",
     "7.jpg": "cwg-callout-truck-breakdown.jpg",
     "8.jpg": "overland-truck-service.jpg",
     "9.jpg": "cwg-team-smiling.jpg",
     "10.jpg": "engine-damage-diagnosis.jpg",
     "11.jpg": "gearbox-overhaul.jpg",
     "12.jpg": "truck-61-at-workshop.jpg",
-    "13.jpg": "cwg-team-serious.jpg",
     "14.jpg": "toyota-hilux-service.jpg",
-    "15.jpg": "cwg-team.jpg",
     "16.jpg": "engine-overhaul.jpg",
     "17.jpg": "minibus-brake-repair.jpg",
 }

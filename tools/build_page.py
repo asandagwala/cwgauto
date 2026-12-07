@@ -68,8 +68,13 @@ def add_preview_layout_classes(html):
         extra_style = ""
         if layout.get("type") == "grid":
             classes += " preview-grid"
-            min_width = layout.get("minimumColumnWidth", "250px")
-            extra_style = f"--min-col:{min_width};"
+            if "columnCount" in layout:
+                # A fixed number of columns, e.g. a 2 x 2 photo grid.
+                extra_style = f"--cols:repeat({layout['columnCount']}, 1fr);"
+            else:
+                # As many columns as fit, each at least this wide.
+                min_width = layout.get("minimumColumnWidth", "250px")
+                extra_style = f"--cols:repeat(auto-fill, minmax(min({min_width}, 100%), 1fr));"
         elif layout.get("type") == "constrained":
             classes += " preview-constrained"
             extra_style = f"--content-size:{layout.get('contentSize', '1140px')};"
@@ -97,24 +102,31 @@ PREVIEW_PAGE = """<!DOCTYPE html>
 <!-- WordPress's own block styles, so the preview matches the real site closely. -->
 <link rel="stylesheet" href="https://unpkg.com/@wordpress/block-library@9/build-style/common.css">
 <link rel="stylesheet" href="https://unpkg.com/@wordpress/block-library@9/build-style/style.css">
+<!-- Our own movement/animation styles: the same file you paste into WordPress. -->
+<link rel="stylesheet" href="../wordpress/animations.css">
 <style>
   /* Stand-ins for things the WordPress theme normally provides. Preview only. */
   body { margin: 0; font-family: "Inter", "Segoe UI", Arial, sans-serif; color: #1d1f22; }
   .preview-header { display: flex; justify-content: space-between; align-items: center;
-    padding: 18px 24px; background: #0d0e10; color: #fff; position: sticky; top: 0; z-index: 10; }
-  .preview-header nav a { color: #d6d8dc; margin-left: 22px; text-decoration: none; font-size: 15px; }
+    padding: 18px 24px; background: #fff; color: #0d0e10; position: sticky; top: 0; z-index: 10;
+    border-bottom: 1px solid #e6e3de; }
+  .preview-header nav a { color: #0d0e10; margin-left: 22px; text-decoration: none; font-size: 15px; font-weight: 600; }
   .preview-logo { font-weight: 800; letter-spacing: 4px; font-size: 22px; }
-  .preview-logo small { display: block; font-size: 9px; letter-spacing: 6px; color: #b8bcc3; text-align: center; }
-  .preview-constrained > * { max-width: var(--content-size); margin-left: auto !important; margin-right: auto !important; }
+  .preview-logo small { display: block; font-size: 9px; letter-spacing: 6px; color: #5b5f66; text-align: center; }
+  /* A cover's dark overlay and photo must stay full width. */
+  .preview-constrained > :not(.wp-block-cover__background):not(.wp-block-cover__image-background) { max-width: var(--content-size); margin-left: auto !important; margin-right: auto !important; }
   .preview-constrained > .wp-block-cover__inner-container,
   .wp-block-cover.preview-constrained .wp-block-cover__inner-container > * { max-width: var(--content-size); margin-left: auto; margin-right: auto; }
   .wp-block-cover.preview-constrained .wp-block-cover__inner-container { width: 100%; }
   .preview-grid { display: grid; gap: var(--gap, 24px);
-    grid-template-columns: repeat(auto-fill, minmax(min(var(--min-col), 100%), 1fr)); }
+    grid-template-columns: var(--cols); }
   .wp-block-group > * + *, .wp-block-column > * + * { margin-top: 1.1rem; }
   .preview-grid > * + * { margin-top: 0; }
   .wp-block-image { margin: 0; }
   .wp-block-image img { width: 100%; display: block; }
+  .wp-element-caption { font-size: 15px; font-weight: 600; margin-top: 10px; }
+  .wp-block-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+  .wp-block-cover .wp-block-buttons { justify-content: center; } /* WordPress adds this itself */
   .wp-element-button { padding: 14px 26px; text-decoration: none; display: inline-block; }
   .wp-block-columns { gap: 56px; }
   a { color: #f47a20; }
@@ -124,7 +136,7 @@ PREVIEW_PAGE = """<!DOCTYPE html>
 <body>
 <header class="preview-header">
   <div class="preview-logo">CWG<small>AUTO</small></div>
-  <nav><a href="#about">About</a><a href="#services">Services</a><a href="#work">Our work</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#services">Services</a><a href="#workshop">Workshop</a><a href="#team">Team</a><a href="#contact">Contact</a></nav>
 </header>
 <main>
 CONTENT
@@ -148,6 +160,16 @@ def main():
 
     PREVIEW_OUT.parent.mkdir(exist_ok=True)
     PREVIEW_OUT.write_text(build_preview_version(clean), encoding="utf-8")
+
+    # Every photo should appear only once on the page. We count photos
+    # shown with <img src="..."> and background photos (url(...)).
+    # A cover block also names its photo in its settings comment; that is
+    # the same use, so we don't count it.
+    photo_uses = re.findall(r'(?:src="|url\()\{\{img:([^}]+)\}\}', clean)
+    for name in sorted(set(photo_uses)):
+        if photo_uses.count(name) > 1:
+            print("WARNING: photo used more than once:", name)
+    print(len(photo_uses), "photos used on the page")
 
     # Warn about any photo the page uses that isn't in assets/images.
     for name in sorted(set(IMAGE_PLACEHOLDER.findall(clean))):
