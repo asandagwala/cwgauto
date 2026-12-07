@@ -33,6 +33,10 @@ MEDIA_BASE_URL = "https://asandagwala-ydewp.wordpress.com/wp-content/uploads/202
 # Matches placeholders such as {{img:cwg-team.jpg}} and remembers the file name.
 IMAGE_PLACEHOLDER = re.compile(r"\{\{img:([^}]+)\}\}")
 
+# Same idea for films, e.g. {{video:cwg-hero-loop.mp4}}. Films live in the
+# video/ folder on your computer, but in the same Media Library on WordPress.
+VIDEO_PLACEHOLDER = re.compile(r"\{\{video:([^}]+)\}\}")
+
 
 def remove_template_notes(html):
     """Drop the big explanation comment at the top of the template.
@@ -50,7 +54,9 @@ def remove_section_labels(html):
 
 
 def build_wordpress_version(html):
-    return IMAGE_PLACEHOLDER.sub(lambda match: MEDIA_BASE_URL + match.group(1), html)
+    html = IMAGE_PLACEHOLDER.sub(lambda match: MEDIA_BASE_URL + match.group(1), html)
+    html = VIDEO_PLACEHOLDER.sub(lambda match: MEDIA_BASE_URL + match.group(1), html)
+    return html
 
 
 def add_preview_layout_classes(html):
@@ -78,6 +84,13 @@ def add_preview_layout_classes(html):
         elif layout.get("type") == "constrained":
             classes += " preview-constrained"
             extra_style = f"--content-size:{layout.get('contentSize', '1140px')};"
+            if layout.get("justifyContent") == "left":
+                classes += " preview-left"
+        elif layout.get("type") == "flex":
+            # A row of items side by side (e.g. the workshop photo strip).
+            classes += " preview-flex"
+            if layout.get("flexWrap") == "nowrap":
+                extra_style = "--wrap:nowrap;"
         gap = settings.get("style", {}).get("spacing", {}).get("blockGap")
         if gap:
             extra_style += f"--gap:{gap};"
@@ -102,41 +115,47 @@ PREVIEW_PAGE = """<!DOCTYPE html>
 <!-- WordPress's own block styles, so the preview matches the real site closely. -->
 <link rel="stylesheet" href="https://unpkg.com/@wordpress/block-library@9/build-style/common.css">
 <link rel="stylesheet" href="https://unpkg.com/@wordpress/block-library@9/build-style/style.css">
-<!-- Our own movement/animation styles: the same file you paste into WordPress. -->
-<link rel="stylesheet" href="../wordpress/animations.css">
+<!-- Our own look and movement: the same file you paste into WordPress. -->
+<link rel="stylesheet" href="../wordpress/site.css">
 <style>
   /* Stand-ins for things the WordPress theme normally provides. Preview only. */
-  body { margin: 0; font-family: "Inter", "Segoe UI", Arial, sans-serif; color: #1d1f22; }
+  body { margin: 0; background: #0a0a0b; }
+  /* See-through header floating over the hero film, like bugatti.com.
+     On WordPress this is the theme's header (see wordpress/header.html). */
   .preview-header { display: flex; justify-content: space-between; align-items: center;
-    padding: 18px 24px; background: #fff; color: #0d0e10; position: sticky; top: 0; z-index: 10;
-    border-bottom: 1px solid #e6e3de; }
-  .preview-header nav a { color: #0d0e10; margin-left: 22px; text-decoration: none; font-size: 15px; font-weight: 600; }
-  .preview-logo { font-weight: 800; letter-spacing: 4px; font-size: 22px; }
-  .preview-logo small { display: block; font-size: 9px; letter-spacing: 6px; color: #5b5f66; text-align: center; }
+    padding: 22px 6vw; color: #f2efe8; position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    background: linear-gradient(rgba(10,10,11,.7), rgba(10,10,11,0)); }
+  .preview-header nav a { color: #f2efe8; margin-left: 28px; text-decoration: none; font-size: 12px;
+    letter-spacing: .2em; text-transform: uppercase; font-family: Inter, Arial, sans-serif; }
+  .preview-logo { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; letter-spacing: 6px; font-size: 26px; line-height: 1; }
+  .preview-logo small { display: block; font-family: Inter, Arial, sans-serif; font-size: 8px; letter-spacing: 5px; color: #c9a96e; text-align: center; margin-top: 4px; }
+  @media (max-width: 700px) { .preview-header nav { display: none; } }
   /* A cover's dark overlay and photo must stay full width. */
-  .preview-constrained > :not(.wp-block-cover__background):not(.wp-block-cover__image-background) { max-width: var(--content-size); margin-left: auto !important; margin-right: auto !important; }
+  .preview-constrained > :not(.wp-block-cover__background):not(.wp-block-cover__image-background):not(.wp-block-cover__video-background) { max-width: var(--content-size); margin-left: auto !important; margin-right: auto !important; }
   .preview-constrained > .wp-block-cover__inner-container,
   .wp-block-cover.preview-constrained .wp-block-cover__inner-container > * { max-width: var(--content-size); margin-left: auto; margin-right: auto; }
   .wp-block-cover.preview-constrained .wp-block-cover__inner-container { width: 100%; }
+  /* "justifyContent: left" in WordPress = keep the narrow column on the left. */
+  .preview-left.preview-constrained > *,
+  .wp-block-cover.preview-left .wp-block-cover__inner-container > * { margin-left: 0 !important; }
   .preview-grid { display: grid; gap: var(--gap, 24px);
     grid-template-columns: var(--cols); }
+  .preview-flex { display: flex; flex-wrap: var(--wrap, wrap); gap: var(--gap, 24px); }
   .wp-block-group > * + *, .wp-block-column > * + * { margin-top: 1.1rem; }
-  .preview-grid > * + * { margin-top: 0; }
+  .preview-grid > * + *, .preview-flex > * + * { margin-top: 0; }
   .wp-block-image { margin: 0; }
   .wp-block-image img { width: 100%; display: block; }
-  .wp-element-caption { font-size: 15px; font-weight: 600; margin-top: 10px; }
   .wp-block-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
   .wp-block-cover .wp-block-buttons { justify-content: center; } /* WordPress adds this itself */
   .wp-element-button { padding: 14px 26px; text-decoration: none; display: inline-block; }
   .wp-block-columns { gap: 56px; }
-  a { color: #f47a20; }
   h1, h2, h3 { margin: 0; }
 </style>
 </head>
 <body>
 <header class="preview-header">
-  <div class="preview-logo">CWG<small>AUTO</small></div>
-  <nav><a href="#services">Services</a><a href="#workshop">Workshop</a><a href="#team">Team</a><a href="#contact">Contact</a></nav>
+  <div class="preview-logo">CWG<small>&mdash; AUTO &mdash;</small></div>
+  <nav><a href="#services">Services</a><a href="#fleet">Fleet</a><a href="#workshop">Workshop</a><a href="#team">Team</a><a href="#contact">Contact</a></nav>
 </header>
 <main>
 CONTENT
@@ -148,6 +167,7 @@ CONTENT
 
 def build_preview_version(html):
     html = IMAGE_PLACEHOLDER.sub(lambda match: "../assets/images/" + match.group(1), html)
+    html = VIDEO_PLACEHOLDER.sub(lambda match: "../video/" + match.group(1), html)
     html = add_preview_layout_classes(html)
     return PREVIEW_PAGE.replace("CONTENT", html)
 
@@ -175,6 +195,9 @@ def main():
     for name in sorted(set(IMAGE_PLACEHOLDER.findall(clean))):
         if not (PROJECT / "assets" / "images" / name).exists():
             print("WARNING: missing photo:", name)
+    for name in sorted(set(VIDEO_PLACEHOLDER.findall(clean))):
+        if not (PROJECT / "video" / name).exists():
+            print("WARNING: missing video:", name)
 
     print("Wrote", WORDPRESS_OUT.relative_to(PROJECT))
     print("Wrote", PREVIEW_OUT.relative_to(PROJECT))
