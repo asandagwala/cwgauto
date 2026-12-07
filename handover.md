@@ -4,6 +4,17 @@ Anyone (person or AI agent) should be able to continue from this file alone.
 
 ## What has been done (newest first)
 
+### 2026-12-07 (night): official logo file added
+- The owner sent `cwg_auto_logo.svg`. It is saved unchanged as
+  `assets/logo/cwg-auto-logo-original.svg`.
+- Note: the SVG is really a PNG picture (752 x 288) wrapped in SVG, not
+  true vector lines. It is fine for the website, but for print or large signs
+  ask the designer for the real vector file.
+- `tools/make_logo_versions.py` makes trimmed versions with see-through backgrounds:
+  - `assets/logo/cwg-auto-logo-dark.png`: dark logo, for light backgrounds.
+  - `assets/logo/cwg-auto-logo-cream.png`: cream logo (`#f2efe8`), for the
+    dark site header. The preview header now uses this one.
+
 ### 2026-12-07 (evening): design 5 "Cinematic workshop" (current)
 - The owner loves the opening film from design 4 (screen recording) and also
   loves the homepage of westcoasttire.com, but said design 4 had **too little
@@ -17,10 +28,8 @@ Anyone (person or AI agent) should be able to continue from this file alone.
     "who we work for" cards, numbers, team, review cards and contact.
   - Inspired by West Coast Tire's layout, not copied: our own text, photos and colours.
   - Every photo is still used **once**: 3 in the film and 11 on the page.
-- **Official logo received** (as a pasted picture, not a file): a wide, bold
-  "CWG" with "AUTO" between two thin lines underneath. The preview header
-  imitates it with the free Google font *Michroma*. The real file is still
-  needed for WordPress (see unfinished work).
+- Official logo seen for the first time: a wide, bold "CWG" with "AUTO"
+  between two thin lines underneath. The file arrived later (see above).
 - Design 4 (cinematic, every section a full-screen photo) is in commit `fc2f808`.
 
 ### 2026-12-07 (afternoon): videos, no more orange
@@ -93,7 +102,8 @@ python -m http.server 8790
 ```
 Then open http://localhost:8790/preview/index.html. (`.claude/launch.json` does
 the same for the Claude app's browser.) The see-through header in the preview
-is a stand-in. On WordPress, the theme's header has to be styled the same way.
+is a stand-in that uses the real cream logo. On WordPress, the theme's
+header has to be styled the same way.
 
 ### Re-make the videos
 ```
@@ -128,12 +138,15 @@ Site: https://asandagwala-ydewp.wordpress.com (admin: `/wp-admin/`).
 6. **Page template:** give the homepage a template with no page title and no
    gaps, so the film starts at the very top. Make the header see-through over
    the film, with a cream logo and menu.
-7. **Logo:** Site Editor → Header → Site Logo → upload the official logo
-   (a white or cream version for the dark header).
+7. **Logo:** Site Editor → Header → Site Logo → upload
+   `assets/logo/cwg-auto-logo-cream.png` (cream, for the dark header). Set its
+   width to about 120 px. Use the dark version anywhere the background is light.
 
 ## Unfinished / next steps
-- [ ] **Official logo file.** We have only a pasted picture. Ask for the
-      original file (SVG or PNG with a transparent background) and a white version.
+- [ ] Optional: a true vector logo file, for print and signage (the current SVG
+      holds a picture).
+- [ ] Optional: put the logo into the promo video (`tools/make_promo_video.py`
+      still draws the name as text).
 - [ ] Put the page on WordPress.com (steps above). Someone must sign in to
       WordPress.com first. Check which plan the site is on (video + CSS need paid).
 - [ ] Style the theme header (see-through, logo left, menu right) and footer to match.

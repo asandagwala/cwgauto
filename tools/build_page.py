@@ -117,7 +117,6 @@ PREVIEW_PAGE = """<!DOCTYPE html>
 <link rel="stylesheet" href="https://unpkg.com/@wordpress/block-library@9/build-style/style.css">
 <!-- Our own look and movement: the same file you paste into WordPress. -->
 <link rel="stylesheet" href="../wordpress/site.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&display=swap">
 <style>
   /* Stand-ins for things the WordPress theme normally provides. Preview only. */
   body { margin: 0; background: #0a0a0b; }
@@ -128,13 +127,8 @@ PREVIEW_PAGE = """<!DOCTYPE html>
     background: linear-gradient(rgba(10,10,11,.7), rgba(10,10,11,0)); }
   .preview-header nav a { color: #f2efe8; margin-left: 28px; text-decoration: none; font-size: 12px;
     letter-spacing: .2em; text-transform: uppercase; font-family: Inter, Arial, sans-serif; }
-  /* Stand-in for the official logo (wide "CWG" with "AUTO" between two
-     lines). Michroma is a free Google font close to the logo's lettering.
-     On WordPress, upload the real logo file instead. */
-  .preview-logo { font-family: Michroma, "Arial Black", sans-serif; font-size: 24px; letter-spacing: 3px; line-height: 1; color: #f2efe8; }
-  .preview-logo small { display: flex; align-items: center; gap: 8px; font-family: Inter, Arial, sans-serif;
-    font-size: 8px; letter-spacing: 5px; color: #f2efe8; margin-top: 6px; }
-  .preview-logo small::before, .preview-logo small::after { content: ""; flex: 1; height: 1px; background: #f2efe8; opacity: .7; }
+  /* The official logo, cream version (made by tools/make_logo_versions.py). */
+  .preview-logo img { display: block; height: 38px; width: auto; }
   @media (max-width: 700px) { .preview-header nav { display: none; } }
   /* A cover's dark overlay and photo must stay full width. */
   .preview-constrained > :not(.wp-block-cover__background):not(.wp-block-cover__image-background):not(.wp-block-cover__video-background) { max-width: var(--content-size); margin-left: auto !important; margin-right: auto !important; }
@@ -160,7 +154,7 @@ PREVIEW_PAGE = """<!DOCTYPE html>
 </head>
 <body>
 <header class="preview-header">
-  <div class="preview-logo">CWG<small>AUTO</small></div>
+  <a class="preview-logo" href="#"><img src="../assets/logo/cwg-auto-logo-cream.png" alt="CWG Auto"></a>
   <nav><a href="#services">Services</a><a href="#fleet">Fleet</a><a href="#workshop">Workshop</a><a href="#team">Team</a><a href="#contact">Contact</a></nav>
 </header>
 <main>
