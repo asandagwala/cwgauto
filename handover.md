@@ -4,6 +4,20 @@ Anyone (person or AI agent) should be able to continue from this file alone.
 
 ## What has been done (newest first)
 
+### 2026-12-07 (night): LIVE on Vercel instead of WordPress
+- The WordPress.com site is on the **free plan**, which can't upload video or
+  add custom CSS. So the owner chose to host the site on **Vercel** instead.
+  There, everything (film, fonts, movement) works for free.
+- **Live address: https://cwgauto.vercel.app** (Vercel project `cwgauto`,
+  account `asandagwala-2792`, team `asanda-dunn`).
+- `python tools/build_page.py` now also builds `site/`, the finished website:
+  `index.html` plus copies of only the files it uses. It adds a footer, a page
+  title and description for Google, a favicon, and the film's poster frame.
+- `vercel.json` tells Vercel to serve `site/` with no build step.
+  `.vercelignore` makes sure only `site/` is uploaded.
+- Finance email changed to `charltongouws@gmail.com` at the owner's request.
+  The admin email stays `admin@cwgauto.co.za`.
+
 ### 2026-12-07 (night): official logo file added
 - The owner sent `cwg_auto_logo.svg`. It is saved unchanged as
   `assets/logo/cwg-auto-logo-original.svg`.
@@ -116,7 +130,26 @@ python tools/make_promo_video.py
 Run these from the project folder. Don't add Python's `-I` flag, because it
 stops the hero script from finding `make_promo_video.py`.
 
-## Deploying to WordPress.com
+## Deploying (Vercel, current)
+
+1. Change the template or CSS, then run `python tools/build_page.py`.
+2. Check http://localhost:8790/site/index.html (server: `python -m http.server 8790`).
+3. Run `npx vercel deploy --prod --yes` from the project folder. You must be
+   signed in (`npx vercel login`); `npx vercel whoami` shows who is signed in.
+4. Commit the changes (including `site/`) to git.
+
+**Custom domain (DNS is on Cloudflare):** add the domain in Vercel (Project →
+Settings → Domains, or `npx vercel domains add <domain>`). Then, in Cloudflare
+DNS, add the records Vercel shows. Usually that's an `A` record for the bare
+domain pointing to Vercel's IP, and a `CNAME` for `www` pointing to Vercel.
+Set them to **DNS only (grey cloud)** so Vercel can issue the HTTPS
+certificate. **Do not touch the MX/TXT email records**, or email to
+`admin@cwgauto.co.za` will stop working.
+
+**Undo a bad deploy:** Vercel dashboard → Deployments → pick the previous one →
+*Promote to Production* (or `npx vercel rollback`).
+
+## Deploying to WordPress.com (old route, kept for reference)
 
 Site: https://asandagwala-ydewp.wordpress.com (admin: `/wp-admin/`).
 
