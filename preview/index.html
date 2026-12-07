@@ -147,12 +147,41 @@
   /* The official logo, cream version (made by tools/make_logo_versions.py). */
   .preview-logo img { display: block; height: 38px; width: auto; transition: height .4s ease; }
   .preview-header.is-solid .preview-logo img { height: 32px; }
-  /* On phones there is no room for the menu, so show a gold "Call" button instead. */
-  .header-call { display: none; }
+  /* Phone menu. The "menu" button (three lines) is hidden on computers.
+     On phones the normal menu is replaced by a full-screen dark panel that
+     slides down when the button is tapped (the script at the bottom of the
+     page adds the class "menu-open" to the header). */
+  .menu-toggle { display: none; }
+  .nav-extra { display: none; }
   @media (max-width: 700px) {
-    .preview-header nav { display: none; }
-    .header-call { display: inline-block; border: 1px solid #c9a96e; color: #c9a96e; text-decoration: none;
-      font: 500 11px/1 Inter, Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; padding: 10px 14px; }
+    .menu-toggle { display: flex; flex-direction: column; justify-content: center; gap: 6px;
+      width: 44px; height: 44px; padding: 10px; background: none; border: 1px solid rgba(242,239,232,.3);
+      cursor: pointer; }
+    .menu-toggle span { display: block; height: 1.5px; background: #f2efe8;
+      transition: transform .35s ease, opacity .2s ease; }
+    /* When open, the three lines turn into an X. */
+    .menu-open .menu-toggle span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+    .menu-open .menu-toggle span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    /* The panel itself: covers the screen, links stacked and large. */
+    .preview-header nav { position: fixed; inset: 0; z-index: -1;
+      display: flex; flex-direction: column; justify-content: center; padding: 96px 8vw 48px;
+      background: #0a0a0b; visibility: hidden; opacity: 0; transform: translateY(-16px);
+      transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s; }
+    .menu-open nav { visibility: visible; opacity: 1; transform: none;
+      transition: opacity .35s ease, transform .35s ease, visibility 0s; }
+    .preview-header nav a { margin: 0; padding: 14px 0; border-bottom: 1px solid rgba(242,239,232,.1);
+      font: italic 300 2rem/1.2 "Cormorant Garamond", Georgia, serif; letter-spacing: 0; text-transform: none; }
+    /* Call and WhatsApp buttons at the bottom of the panel. */
+    .nav-extra { display: flex; gap: 12px; margin-top: 36px; }
+    .preview-header .nav-extra a { flex: 1; text-align: center; border: 1px solid #c9a96e; padding: 14px 10px;
+      font: 500 11px/1 Inter, Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+    .preview-header .nav-extra a:first-child { background: #f2efe8; color: #0a0a0b; border-color: #f2efe8; }
+    /* The blur effect would trap the full-screen panel inside the header bar,
+       so phones get a plain solid colour instead. */
+    .preview-header.is-solid { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: rgba(10,10,11,.97); }
+    .preview-header.menu-open { background-image: none; background-color: #0a0a0b; }
   }
   /* Menu links jump to a section: stop the section top hiding under the header. */
   html { scroll-padding-top: 72px; scroll-behavior: smooth; }
@@ -186,8 +215,13 @@
 <body>
 <header class="preview-header">
   <a class="preview-logo" href="#"><img src="../assets/logo/cwg-auto-logo-cream.png" alt="CWG Auto"></a>
-  <nav><a href="#services">Services</a><a href="#fleet">Fleet</a><a href="#workshop">Workshop</a><a href="#team">Team</a><a href="#contact">Contact</a></nav>
-  <a class="header-call" href="tel:+27639724186">Call 24/7</a>
+  <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="site-menu" aria-label="Main menu">
+    <a href="#services">Services</a><a href="#fleet">Fleet</a><a href="#workshop">Workshop</a><a href="#team">Team</a><a href="#contact">Contact</a>
+    <div class="nav-extra"><a href="tel:+27639724186">Call 24/7</a><a href="https://wa.me/27639724186">WhatsApp</a></div>
+  </nav>
 </header>
 <main>
 <!-- wp:group {"className":"cwg-site","align":"full","style":{"color":{"background":"#111113","text":"#f2efe8"},"spacing":{"padding":{"top":"0","bottom":"0","left":"0","right":"0"},"blockGap":"0"}},"layout":{"type":"default"}} -->
@@ -668,6 +702,27 @@
   }
   window.addEventListener("scroll", updateHeader, { passive: true });
   updateHeader();
+
+  // Phone menu: the button opens and closes the full-screen panel.
+  const menuButton = document.querySelector(".menu-toggle");
+  function setMenu(open) {
+    header.classList.toggle("menu-open", open);
+    menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+    menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    // Stop the page behind the panel from scrolling while the menu is open.
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  menuButton.addEventListener("click", function () {
+    setMenu(!header.classList.contains("menu-open"));
+  });
+  // Tapping a link closes the menu, then the page jumps to that section.
+  document.querySelectorAll("#site-menu a").forEach(function (link) {
+    link.addEventListener("click", function () { setMenu(false); });
+  });
+  // The Escape key closes it too (for keyboard users).
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") { setMenu(false); }
+  });
 </script>
 </body>
 </html>

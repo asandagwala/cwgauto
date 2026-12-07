@@ -4,12 +4,20 @@ Anyone (person or AI agent) should be able to continue from this file alone.
 
 ## What has been done (newest first)
 
+### 2026-12-07 (late night): phone menu
+- On phones (screens up to 700px wide) the header shows a menu button (three
+  lines). Tapping it opens a full-screen dark panel with the five section links
+  in large italic type, plus **Call 24/7** and **WhatsApp** buttons. The button
+  turns into an X to close it. Tapping a link, or pressing Escape, also closes it.
+  The page behind doesn't scroll while the menu is open.
+- It replaces the lone "Call 24/7" button added earlier. The code (HTML, CSS and
+  a short script) lives in `PAGE_SHELL` in `tools/build_page.py`.
+
 ### 2026-12-07 (late night): header fix + automatic deploys
 - The header used to be a see-through shadow the whole way down, so it
   blended into the photos and text below. Now it is see-through only over the
   opening film. **Once you scroll it becomes a solid dark bar** with a thin gold
-  line (a small script adds the class `is-solid`). On phones, where the menu is
-  hidden, a gold **"Call 24/7"** button shows instead.
+  line (a small script adds the class `is-solid`).
 - **GitHub → Vercel auto-deploy works:** pushing to `main` on
   github.com/asandagwala/cwgauto publishes the site to cwgauto.co.za in about
   20 seconds (tested 2026-12-07).
